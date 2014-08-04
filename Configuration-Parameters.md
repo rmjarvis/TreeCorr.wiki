@@ -1,4 +1,3 @@
-
 Here are the valid configuration parameters for controlling what corr2 does:
 
 ### Parameters about the input file
@@ -164,23 +163,28 @@ Here are the valid configuration parameters for controlling what corr2 does:
     the default (given by hdu or 1 if there is no hdu parameter) for each
     column separately.  
 
+***
+
 **Notes about the above parameters:** 
-    - If you are cross-correlating two files with different formats, you may 
-        set any of the above items from `file_type` to `flip_g2` as a two element 
-        list (i.e. two values separated by a space).  In this case, the first 
-        item refers to the file(s) in `file_name`, and the second item refers 
-        to the file(s) in files_name2.
-      
-    - You may not mix (x,y) columns with (ra,dec) columns , since its meaning 
-        would be ambiguous.
 
-    - If you don't need a particular column for one of the files, you may 
-        use 0 to indicate not to read that column.  This is true both for 
-        ASCII and FITS input catalogs.
+- If you are cross-correlating two files with different formats, you may 
+  set any of the above items from `file_type` to `flip_g2` as a two element 
+  list (i.e. two values separated by a space).  In this case, the first 
+  item refers to the file(s) in `file_name`, and the second item refers 
+  to the file(s) in files_name2.
+     
+- You may not mix (x,y) columns with (ra,dec) columns , since its meaning 
+  would be ambiguous.
 
-    - Also, if the given column only applies to one of the two input files
-        (e.g. k_col for an n-kappa cross-correlation) then you may specify just
-        the column name or number for the file to which it does apply.
+- If you don't need a particular column for one of the files, you may 
+  use 0 to indicate not to read that column.  This is true both for 
+  ASCII and FITS input catalogs.
+
+- Also, if the given column only applies to one of the two input files
+  (e.g. k_col for an n-kappa cross-correlation) then you may specify just
+  the column name or number for the file to which it does apply.
+
+***
 
 - `pairwise` = (bool, default=false) Whether to do a pair-wise cross-correlation 
     of the corresponding lines in the two files, rather than correlating
