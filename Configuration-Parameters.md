@@ -173,7 +173,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
   item refers to the file(s) in `file_name`, and the second item refers 
   to the file(s) in files_name2.
     
-- You may not mix (x,y) columns with (ra,dec) columns , since its meaning 
+- You may not mix (x,y) columns with (ra,dec) columns, since its meaning 
   would be ambiguous.
 
 - If you don't need a particular column for one of the files, you may 
@@ -258,13 +258,6 @@ Here are the valid configuration parameters for controlling what corr2 does:
     Note, if you set `bin_slop=0`, then the code will effectively do a brute-force
     calculation, since it will branch all the way to each leaf of the tree.
 
-- `smooth_scale` = (float) An optional smoothing scale to smooth the output values.
-
-    In addition to the raw output, the code will also optionally output a smoothed 
-    version of the correlation functions, which is better for plotting.
-    The smoothing scale is specified as `smooth_scale`.
-    If omitted or `smooth_scale = 0`, then no smoothing will be done.
-
 
 ### Parameters about the output file(s)
 
@@ -290,9 +283,9 @@ CAVEAT: The error estimates for all quantities only include the propagation
         Technically, since we bin in log(R), this is really exp( <log(R)> ).
     - `omega` = The NN correlation function.
     - `sig_omega` = The 1-sigma error bar for omega.
-    - `DD`, `RR` = The raw numbers of pairs for the data and randoms
-    - `DR`, `RD` (if `n2_statistic=compensated`) = The cross terms between data and 
-        random.  Note: For an auto-correlation, DR and RD are identical, but 
+    - `NN`, `RR` = The raw numbers of pairs for the data and randoms
+    - `NR`, `RN` (if `n2_statistic=compensated`) = The cross terms between data and 
+        random.  Note: For an auto-correlation, NR and RN are identical, but 
         for cross-correlations, they may be different.
 
 
@@ -301,8 +294,8 @@ CAVEAT: The error estimates for all quantities only include the propagation
 
     Options are:
     - "compensated" is the now-normal Landy-Szalay statistic:
-        omega = (DD-2DR+RR)/RR, or for cross-correlations, (DD-DR-RD+RR)/RR
-    - "simple" is the older version: omega = (DD/RR - 1)
+        xi = (NN-2NR+RR)/RR, or for cross-correlations, (NN-NR-RN+RR)/RR
+    - "simple" is the older version: omega = (NN/RR - 1)
 
 
 - `ng_file_name` = (str) The output filename for point-shear correlation function.
@@ -317,19 +310,8 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `<gamT>` = The mean tangential shear with respect to the point in question.
     - `<gamX>` = The shear component 45 degrees from the tangential direction.
     - `sig` = The 1-sigma error bar for <gamT> and <gamX>.
-    - `weight` (if `ng_statistic` = simple) = The total weight of the pairs in each bin.
-    - `npairs` (if `ng_statistic` = simple) = The total number of pairs in each bin.
-    - `gamT_d` (if `ng_statistic` = compensated) = The raw <gamT> from just the data.
-    - `gamX_d` (if `ng_statistic` = compensated) = The raw <gamX> from just the data.
-    - `weight_d` (if `ng_statistic` = compensated) = The raw weight from just the data.
-    - `npairs_d` (if `ng_statistic` = compensated) = The raw npairs from just the data.
-    - `gamT_r` (if `ng_statistic` = compensated) = The <gamT> from the randoms.
-    - `gamX_r` (if `ng_statistic` = compensated) = The <gamX> from the randoms.
-    - `weight_r` (if `ng_statistic` = compensated) = The weight from the randoms.
-    - `npairs_r` (if `ng_statistic` = compensated) = The npairs from the randoms.
-    - `R_sm` (if `smooth_scale is` set) = <R> for the smoothed values
-    - `gamT_sm` (if `smooth_scale` is set) = <gamT> smoothed over the appropriate scale.
-    - `sig_sm` (if `smooth_scale` is set) = The 1-sigma error bar for `gamT_sm`.
+    - `weight` = The total weight of the pairs in each bin.
+    - `npairs` = The total number of pairs in each bin.
 
 
 - `ng_statistic` = (str, default=compensated if `rand_files` is given, otherwise 
@@ -338,12 +320,12 @@ CAVEAT: The error estimates for all quantities only include the propagation
 
     Options are:
     - "compensated" is simiar to the Landy-Szalay statistic:
-        Let DG = Sum(gamma around data points)
+        Let NG = Sum(gamma around data points)
             RG = Sum(gamma around random points), scaled to be equivalent in
-                    effective number as the number of pairs in DG.
-            npairs = number of pairs in DG.
-        Then this statistic is <gamma> = (DG-RG)/npairs
-    - "simple" is the normal version: <gamma> = DG/npairs
+                    effective number as the number of pairs in NG.
+            npairs = number of pairs in NG.
+        Then this statistic is <gamma> = (NG-RG)/npairs
+    - "simple" is the normal version: <gamma> = NG/npairs
 
 
 - `g2_file_name` = (str) The output filename for shear-shear correlation function.
@@ -371,10 +353,6 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `sig_xi` = The 1-sigma error bar for `xi+` and `xi-`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
-    - `R_sm` (if `smooth_scale` is set) = <R> for the smoothed values
-    - `xi+_sm`, `xi-_sm` (if `smooth_scale` is set) = xi+, xi- smoothed over the 
-        appropriate scale.
-    - `sig_sm` (if `smooth_scale` is set) = The 1-sigma error bar for `xi+_sm`, `xi-_sm`.
 
 - `nk_file_name` = (str) The output filename for point-kappa correlation function.
 
@@ -387,17 +365,8 @@ CAVEAT: The error estimates for all quantities only include the propagation
         Technically, since we bin in log(R), this is really exp( <log(R)> ).
     - `<kappa>` = The mean kappa this distance from the foreground points.
     - `sig` = The 1-sigma error bar for <kappa>.
-    - `weight` (if `nk_statistic` = simple) = The total weight of the pairs in each bin.
-    - `npairs` (if `nk_statistic` = simple) = The total number of pairs in each bin.
-    - `kappa_d` (if `nk_statistic` = compensated) = The raw <kappa> from just the data.
-    - `weight_d` (if `nk_statistic` = compensated) = The raw weight from just the data.
-    - `npairs_d` (if `nk_statistic` = compensated) = The raw npairs from just the data.
-    - `kappa_r` (if `nk_statistic` = compensated) = The <kappa> from the randoms.
-    - `weight_r` (if `nk_statistic` = compensated) = The weight from the randoms.
-    - `npairs_r` (if `nk_statistic` = compensated) = The npairs from the randoms.
-    - `R_sm` (if `smooth_scale` is set) = <R> for the smoothed values
-    - `kappa_sm` (if `smooth_scale` is set) = <kappa> smoothed over the appropriate scale.
-    - `sig_sm` (if `smooth_scale` is set) = The 1-sigma error bar for kappasm.
+    - `weight` = The total weight of the pairs in each bin.
+    - `npairs` = The total number of pairs in each bin.
 
 
 - `nk_statistic` = (str, default=compensated if `rand_files` is given, otherwise 
@@ -406,12 +375,12 @@ CAVEAT: The error estimates for all quantities only include the propagation
 
     Options are:
     - "compensated" is simiar to the Landy-Szalay statistic:
-        Let DK = Sum(kappa around data points)
+        Let NK = Sum(kappa around data points)
             RK = Sum(kappa around random points), scaled to be equivalent in
-                effective number as the number of pairs in DK.
-            npairs = number of pairs in DK.
-        Then this statistic is <kappa> = (DK-RK)/npairs
-    - "simple" is the normal version: <kappa> = DK/npairs
+                effective number as the number of pairs in NK.
+            npairs = number of pairs in NK.
+        Then this statistic is <kappa> = (NK-RK)/npairs
+    - "simple" is the normal version: <kappa> = NK/npairs
 
 
 - `k2_file_name` = (str) The output filename for kappa-kappa correlation function.
@@ -427,9 +396,6 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `sig_xi` = The 1-sigma error bar for xi.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
-    - `R_sm` (if `smooth_scale` is set) = <R> for the smoothed values
-    - `xi_sm` (if `smooth_scale` is set) = xi smoothed over the appropriate scale.
-    - `sig_sm` (if `smooth_scale` is set) = The 1-sigma error bar for xi.
 
 
 - `kg_file_name` = (str) The output filename for kappa-shear correlation function.
@@ -446,20 +412,8 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `<kgamX>` = The kappa-weighted shear component 45 degrees from the 
         tangential direction.
     - `sig` = The 1-sigma error bar for <kgamT> and <kgamX>.
-    - `weight` (if `ng_statistic` = simple) = The total weight of the pairs in each bin.
-    - `npairs` (if `ng_statistic` = simple) = The total number of pairs in each bin.
-    - `kgamT_d` (if `ng_statistic` = compensated) = The raw <kgamT> from just the data.
-    - `kgamX_d` (if `ng_statistic` = compensated) = The raw <kgamX> from just the data.
-    - `weight_d` (if `ng_statistic` = compensated) = The raw weight from just the data.
-    - `npairs_d` (if `ng_statistic` = compensated) = The raw npairs from just the data.
-    - `kgamT_r` (if `ng_statistic` = compensated) = The <kgamT> from the randoms.
-    - `kgamX_r` (if `ng_statistic` = compensated) = The <kgamX> from the randoms.
-    - `weight_r` (if `ng_statistic` = compensated) = The weight from the randoms.
-    - `npairs_r` (if `ng_statistic` = compensated) = The npairs from the randoms.
-    - `R_sm` (if `smooth_scale` is set) = <R> for the smoothed values
-    - `kgamT_sm` (if `smooth_scale` is set) = <kgamT> smoothed over the appropriate 
-        scale.
-    - `sig_sm` (if `smooth_scale` is set) = The 1-sigma error bar for `kgamT_sm`.
+    - `weight` = The total weight of the pairs in each bin.
+    - `npairs` = The total number of pairs in each bin.
 
 
 - `precision` = (int) The number of digits after the decimal in the output.
@@ -558,12 +512,13 @@ functions.
     - 2 = output progress information
     - 3 = output extra debugging lines
 
-    This is overridden by the -v command line argument for the corr2 executable.
+    This is overridden by the `-v` command line argument for the `corr2` executable.
 
 - `log_file` = (str, default=None) Where to write the logging information.
 
     The default is to write lines to the screen, but this option allows you to
-    write them to a file instead.
+    write them to a file instead.  With the `corr2` executable, this can also be
+    specified with the `-l` command line argument.
 
 
 - `num_threads` = (int, default=auto) How many (OpenMP) threads should be used.
