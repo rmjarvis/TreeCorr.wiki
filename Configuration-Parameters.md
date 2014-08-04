@@ -1,7 +1,4 @@
 
-Configuration parameters
-========================
-
 Here are the valid configuration parameters for controlling what corr2 does:
 
 ### Parameters about the input file
