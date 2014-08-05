@@ -14,7 +14,8 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
     If you are specifying this on the command line, you'll need to put 
     quotes around the names, or it won't be parsed correctly:
-    `filename="file1.dat file2.dat"`
+
+        filename="file1.dat file2.dat"
 
 
 - `do_auto_corr` = (bool, default=false) Whether to do auto-correlations when
