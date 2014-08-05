@@ -9,17 +9,20 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
         file_name = file1.dat file2.dat
 
+    Each file in the list must have the same catalog structure.  i.e. the same
+    column names or numbers.
+
     If you are specifying this on the command line, you'll need to put 
     quotes around the names, or it won't be parsed correctly:
-    filename="file1.dat file2.dat"
+    `filename="file1.dat file2.dat"`
 
 
-- `do_auto_corr` = (bool, default=false) Whether to do auto-correlations within
-        a list of files.
-- `do_cross_corr` = (bool, default=true)) Whether to do cross-correlations within 
-        a list of files.
+- `do_auto_corr` = (bool, default=false) Whether to do auto-correlations when
+  `file_name` is a list of files.
+- `do_cross_corr` = (bool, default=true)) Whether to do cross-correlations when
+  `file_name` is a list of files.
 
-    If there are more than two names in the `file_name` paramter, then the code 
+    If there are more than two names in the `file_name` parameter, then the code 
     will normally calculate all the pair-wise cross-correlations of each pair 
     i,j in the list.  The default is to only do cross-correlations, but not 
     auto-correlations.  You may change that behavior by changing `do_auto_corr` 
@@ -32,8 +35,11 @@ Here are the valid configuration parameters for controlling what corr2 does:
     If you want to cross-correlate one set of files with another, then the 
     above `file_name` parameter isn't sufficient.  Instead, you would list 
     the first set of files in `file_name`, and the second set in `file_name2`.
-    Of course, each list may only contain one file each, so this is another
-    way to specify two files to be cross-correlated.
+    Of course, each list is allowed to only contain one file each, so this is 
+    another way to specify two files to be cross-correlated.
+
+    Also, note that this is the only way to specify the two files (or sets of
+    files) when doing a heterogeneous cross-correlation.  e.g. NG, NK, KG.
 
 
 - `rand_file_name` = (str or list) For NN correlations, a list of random files.
