@@ -26,7 +26,7 @@ If you would rather not write the results to an output file, but maybe plot them
     varxi = gg.varxi        # The variance of each xi+ or xi- value
                             # taking into account shape noise only
 
-See the doc string for `G2Correlation` for other available attributes.
+See the doc string for `G2Correlation` for other available attributes.  (Type `help(G2Correlation)`.)
 
 You can also bypass the I/O on the input side as well.
 
@@ -60,3 +60,19 @@ The various Correlation classes are:
     KGCorrelation
 
 You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option.  Just the cross-correlation.
+
+For the N2 correlations, the raw calculation is not sufficient to produce the real correlation function.  You also need to account for the survey geometry (edges, mask, etc.) by running the same calculation with a random catalog (or several) that have a uniform density, but the same geometry.
+
+    data = treecorr.Catalog(...)
+    rand = treecorr.Catalog(...)
+    dd = treecorr.N2Correlation(config)
+    dr = treecorr.N2Correlation(config)
+    rr = treecorr.N2Correlation(config)
+    dd.process(data)
+    dr.process(data,rand)
+    rr.process(rand)
+    xi, varxi = dd.calculateXi(rr,dr)
+
+This calculates xi = (dd-2dr+rr)/rr for each bin.  This is the Landy-Szalay estimator, which is the most widely used estimator for count-count correlation functions.  However, if you want to use a simpler estimator xi = (dd-rr)/rr, then you can omit the dr parameter.  The simpler estimator is slightly biased though, so this is not recommended.
+
+The NG and NK classes also have a `calculateXi` method to allow for the use of compensated estimators in those cases as well.  They already have a `xi` attribute though, which is the uncompensated estimator.  These correlations do not suffer as much from masking effects, so the compensation is not as required.  However, it does produce a slightly better estimator if you are able to use a random catalog.
