@@ -52,12 +52,12 @@ The other kinds of correlations each have their own class, all of which are subc
 
 The various Correlation classes are:
 
-    G2Correlation
-    N2Correlation
-    K2Correlation
-    NGCorrelation
-    NKCorrelation
-    KGCorrelation
+    G2Correlation  # shear-shear  (e.g. cosmic shear)
+    N2Correlation  # count-count  (normal LSS correlation)
+    K2Correlation  # kappa-kappa  (or any other scalar field)
+    NGCorrelation  # count-shear  (i.e. <gamma_t>(R))
+    NKCorrelation  # count-kappa  (i.e. <kappa>(R))
+    KGCorrelation  # kappa-gamma
 
 You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option.  Just the cross-correlation.
 
