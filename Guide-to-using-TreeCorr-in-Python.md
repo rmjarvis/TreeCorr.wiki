@@ -23,16 +23,18 @@ If you would rather not write the results to an output file, but maybe plot them
     xim = gg.xim            # The real part of xi-
     logr = gg.logr          # The nominal center of each bin
     meanlogr = gg.meanlogr  # The mean <log(r)> within the bins
-    varxi = gg.varxi        # The variance of each xi+ or xi- value from shape noise
+    varxi = gg.varxi        # The variance of each xi+ or xi- value
+                            # taking into account shape noise only
 
 See the doc string for `G2Correlation` for other available attributes.
 
 You can also bypass the I/O on the input side as well.
 
-    x = numpy.array(x_values)  # ... these might be the output of some calculation
-    y = numpy.array(y_values)
+    x = numpy.array(x_values)    # These might be the output of
+    y = numpy.array(y_values)    # some calculation...
     g1 = numpy.array(g1_values)
     g2 = numpy.array(g2_values)
+
     cat = treecorr.Catalog(x=x, y=y, g1=g1, g2=g2)
 
 See the doc string for `Catalog` all the possible input arguments to construct a `Catalog` directly.
