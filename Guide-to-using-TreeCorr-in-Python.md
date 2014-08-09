@@ -51,7 +51,7 @@ You can also bypass the I/O on the input side as well.
 
     cat = treecorr.Catalog(x=x, y=y, g1=g1, g2=g2)
 
-You always need to include either `x` and `y` or `ra` and `dec`.  Which other columns you need depends on what kind of correlation function you want to calculate from the data.  For GG, you need `g1` and `g2`, but for kappa correlations, you would use `k` instead.  
+You always need to include either `x` and `y` or `ra` and `dec`.  Which other columns you need depends on what kind of correlation function you want to calculate from the data.  For G2, you need `g1` and `g2`, but for kappa correlations, you would use `k` instead.  
 
 You can optionally provide a weight column as well with `w` if desired.  To have the calculation skip some objects (e.g. objects with some kind of flag set), simply provide `w` where those objects have `w[i] = 0`.  
 
@@ -72,6 +72,10 @@ The various Correlation classes are:
     KGCorrelation  # kappa-gamma
 
 You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option.  Just the cross-correlation.
+
+The other main difference between these other correlation classes from G2 is that there is only a single correlation function, so it is called `xi` rather than `xip` and `xim`.  
+
+And N2 does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
 
 Using random catalogs
 ---------------------
