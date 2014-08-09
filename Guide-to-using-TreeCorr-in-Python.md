@@ -51,7 +51,7 @@ You can also bypass the I/O on the input side as well.
 
     cat = treecorr.Catalog(x=x, y=y, g1=g1, g2=g2)
 
-See the doc string for `Catalog` for all the possible input arguments to construct a `Catalog` directly.
+You always need to include either `x` and `y` or `ra` and `dec`.  Which other columns you need depends on what kind of correlation function you want to calculate from the data.  For GG, you need `g1` and `g2`, but for kappa correlations, you would use `k` instead.  You can optionally provide a weight column as well with `w` if desired.  See the doc string for `Catalog` for more information.
 
 Other Correlations
 ------------------
