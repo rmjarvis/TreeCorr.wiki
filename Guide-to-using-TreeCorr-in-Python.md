@@ -4,7 +4,7 @@ Mimicking the corr2 executable
 As described in the README.md file, the same functionality that you have from the `corr2` executable is available in python via the `treecorr.corr2` function:
 
     import treecorr
-    config = treecorr.config.read_config(config_file)
+    config = treecorr.read_config(config_file)
     config['file_name'] = file1.dat
     config['g2_file_name'] = file1.out
     treecorr.corr2(config)
