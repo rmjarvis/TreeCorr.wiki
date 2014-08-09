@@ -87,7 +87,7 @@ For the N2 correlations, the raw calculation is not sufficient to produce the re
 
 This calculates xi = (dd-2dr+rr)/rr for each bin.  This is the Landy-Szalay estimator, which is the most widely used estimator for count-count correlation functions.  However, if you want to use a simpler estimator xi = (dd-rr)/rr, then you can omit the dr parameter.  The simpler estimator is slightly biased though, so this is not recommended.
 
-The NG and NK classes also have a `calculateXi` method to allow for the use of compensated estimators in those cases as well.  They already have a `xi` attribute though, which is the uncompensated estimator.  These correlations do not suffer as much from masking effects, so the compensation is not as required.  However, it does produce a slightly better estimator if you are able to use a random catalog.
+The NG and NK classes also have a `calculateXi` method to allow for the use of compensated estimators in those cases as well.  They already have a `xi` attribute though, which is the uncompensated estimator.  These correlations do not suffer as much from masking effects, so the compensation is not as required.  However, it does produce a slightly better estimate of the correlation function if you are able to use a random catalog.
 
 Furthermore, the `process` functions can take lists of Catalogs if desired, in which case it will do all the possible combinations.  This is especially relevant for doing randoms, since the statistics get better if you generate several randoms and do all the correlations to beat down the noise.
 
