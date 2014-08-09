@@ -53,7 +53,7 @@ You can also bypass the I/O on the input side as well.
 
 You always need to include either `x` and `y` or `ra` and `dec`.  Which other columns you need depends on what kind of correlation function you want to calculate from the data.  For GG, you need `g1` and `g2`, but for kappa correlations, you would use `k` instead.  
 
-You can optionally provide a weight column as well with `w` if desired.  To have the calculation skip some objects (e.g. objects with some kind of flag set), simply provide `w` with those objects having `w[i] = 0`.  
+You can optionally provide a weight column as well with `w` if desired.  To have the calculation skip some objects (e.g. objects with some kind of flag set), simply provide `w` where those objects have `w[i] = 0`.  
 
 See the doc string for `Catalog` for more information.
 
