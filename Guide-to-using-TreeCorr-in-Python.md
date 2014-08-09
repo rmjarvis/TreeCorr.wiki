@@ -107,8 +107,8 @@ For even more control over the calculation, you can drill down one more level in
 
 If you have several pairs of catalogs that you want to accumulate into a single correlation function, you could write the following:
 
-    lens_cats = [ treecorr.Catalog(f,config) for f in lens_file_list ]
-    source_cats = [ treecorr.Catalog(f,config) for f in source_file_list ]
+    lens_cats = [ treecorr.Catalog(f,config) for f in lens_files ]
+    source_cats = [ treecorr.Catalog(f,config) for f in source_files ]
     ng = treecorr.NGCorrelation(config)
     varg = treecorr.calculateVarG(source_cats)
     for c1, c2 in zip(lens_cats, source_cats):
