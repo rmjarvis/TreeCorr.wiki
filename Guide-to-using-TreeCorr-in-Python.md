@@ -39,8 +39,8 @@ If you would rather not write the results to an output file, but maybe plot them
 See the doc string for `G2Correlation` for other available attributes.  (Type `help(G2Correlation)`.)
 
 
-Catalog from numpy arrays
--------------------------
+Building a Catalog from numpy arrays
+------------------------------------
 
 You can also bypass the I/O on the input side as well.
 
