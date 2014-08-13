@@ -2,57 +2,48 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
 ### Parameters about the input file
 
-- `file_name` = (str or list) The file(s) with the galaxy data.
+- `file_name` = (str or list) The file(s) with the data to be correlated.
 
-    You an also specify two files here, in which case the program calculates a 
-    cross-correlation between the two sets of values.  e.g.
+    For an auto-correlation, like cosmic shear, this will be the only file
+    name you need to specify.  This parameter is always required, and 
+    depending on what kind of correlation you are doing, you may need to 
+    specify others below.
 
-        file_name = file1.dat file2.dat
+    Normally, there would only be a single file name here, but sometimes
+    the galaxy data comes in multiple files.  To treat them all as though
+    they were a single large catalog, you may specify a list of file names
+    here:
 
-    Each file in the list must have the same catalog structure.  i.e. the same
-    column names or numbers.
+        file_name = file1.dat file2.dat file3.dat
 
     If you are specifying this on the command line, you'll need to put 
     quotes around the names, or it won't be parsed correctly:
 
-        filename="file1.dat file2.dat"
-
-
-- `do_auto_corr` = (bool, default=false) Whether to do auto-correlations when
-  `file_name` is a list of files.
-- `do_cross_corr` = (bool, default=true)) Whether to do cross-correlations when
-  `file_name` is a list of files.
-
-    If there are more than two names in the `file_name` parameter, then the code 
-    will normally calculate all the pair-wise cross-correlations of each pair 
-    i,j in the list.  The default is to only do cross-correlations, but not 
-    auto-correlations.  You may change that behavior by changing `do_auto_corr` 
-    or `do_cross_corr`.  
+        file_name="file1.dat file2.dat file3.dat"
 
 
 - `file_name2` = (str or list) The file(s) to use for the second field for a 
     cross-correlation.
 
-    If you want to cross-correlate one set of files with another, then the 
-    above `file_name` parameter isn't sufficient.  Instead, you would list 
-    the first set of files in `file_name`, and the second set in `file_name2`.
-    Of course, each list is allowed to only contain one file each, so this is 
-    another way to specify two files to be cross-correlated.
+    If you want to cross-correlate one file (or set of files) with another, then
+    `file_name2` is used to specify the second thing being correlated.  e.g.
+    for galaxy-galaxy lensing, `file_name` should be the catalog of lenses, and 
+    `file_name2` should be the catalog of source shear values.
 
-    Also, note that this is the only way to specify the two files (or sets of
-    files) when doing a heterogeneous cross-correlation.  e.g. NG, NK, KG.
-
-
-- `rand_file_name` = (str or list) For NN correlations, a list of random files.
-- `rand_file_name2` = (str or list) The randoms for the second field for a 
-    cross correlation.
+- `rand_file_name` = (str or list) If necessary, a list of random files with the 
+    same masking as the `file_name` catalog.
+- `rand_file_name2` = (str or list) If necessary, a list of random files with the 
+    same masking as the `file_name2` catalog.
 
     When doing NN correlations, you need to account for masks and variable
     depth by providing a file or list of files that correspond to a uniform-
     density field as observed with the same masking and other observational
     details.  For cross-correlations, you need to provide both of the above
     values to separately calibrate the first and second fields.
-    
+
+    `rand_file_name` may also be used for NG and NK correlations, but it is not
+    required in those cases.
+ 
 - `file_list` = (str) A text file with file names in lieu of `file_name`.
 - `file_list2` = (str) A text file with file names in lieu of `file_name2`.
 - `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.
@@ -207,24 +198,6 @@ Here are the valid configuration parameters for controlling what corr2 does:
     each galaxy in the catalog, then a pairwise correlation option will only 
     use the corresponding centers where the galaxy was observed, rather than
     using all the field centers in the whole survey.
-
-- `project` = (bool, default=false) Whether to do a tangent plane projection for
-    handling the curved sky values.
-
-    The native RA, Dec code is almost as fast as the flat-sky code, so it is
-    generally preferable to let the code handle RA and Dec using the correct
-    spherical geometry formulae.  But if you want, you can instead project the 
-    RA, Dec values onto a tangent plane.  This is probable most useful for 
-    investigating bugs in the curved sky code, so I suspect most users will
-    not want to use this feature.
-
-- `project_ra` = (float) The ra of the tangent point for projection.
-- `project_dec` = (float) The dec of the tangent point for projection.
-
-    The default tangent point for the projection is the average position.
-    However, this may be inappropriate for some reason, so you may specify the
-    projection point with `project_ra`, `project_dec`.
-    (These use the same units specified for `ra_units`, `dec_units`.)
 
 
 ### Parameters about the binned correlation function to be calculated
@@ -542,5 +515,4 @@ functions.
     you can split at the mean value, the median value, or the "middle" =
     (xmin+xmax)/2.  To select among these, `split_method` may be given as
     "mean", "median", or "middle" respectively.
-
 
