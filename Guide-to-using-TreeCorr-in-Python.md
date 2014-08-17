@@ -38,6 +38,12 @@ If you would rather not write the results to an output file, but maybe plot them
 
 See the doc string for `G2Correlation` for other available attributes.  (Type `help(G2Correlation)`.)
 
+Also, anywhere that you can pass it a config dict, you can also pass the relevant parameters as regular python kwargs.  For example:
+
+    
+    cat = treecorr.Catalog(file_name1, ra_col='RA', dec_col='DEC', ra_units='hours', dec_units='deg',
+                           g1_col='E1', g2_col='E2')
+    gg = treecorr.G2Correlation(bin_size=0.1, min_sep=1, max_sep=100, sep_units='arcmin', bin_slop=0.5)
 
 Building a Catalog from numpy arrays
 ------------------------------------
@@ -82,8 +88,8 @@ Using random catalogs
 
 For the N2 correlations, the raw calculation is not sufficient to produce the real correlation function.  You also need to account for the survey geometry (edges, mask, etc.) by running the same calculation with a random catalog (or several) that have a uniform density, but the same geometry.
 
-    data = treecorr.Catalog(...)
-    rand = treecorr.Catalog(...)
+    data = treecorr.Catalog(data_file, config)
+    rand = treecorr.Catalog(rand_file, config)
     dd = treecorr.N2Correlation(config)
     dr = treecorr.N2Correlation(config)
     rr = treecorr.N2Correlation(config)
