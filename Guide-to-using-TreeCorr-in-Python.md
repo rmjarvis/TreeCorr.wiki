@@ -41,9 +41,11 @@ See the doc string for `G2Correlation` for other available attributes.  (Type `h
 Also, anywhere that you can pass it a config dict, you can also pass the relevant parameters as regular python kwargs.  For example:
 
     
-    cat = treecorr.Catalog(file_name1, ra_col='RA', dec_col='DEC', ra_units='hours', dec_units='deg',
+    cat = treecorr.Catalog(file_name1, ra_col='RA', dec_col='DEC', 
+                           ra_units='hours', dec_units='deg',
                            g1_col='E1', g2_col='E2')
-    gg = treecorr.G2Correlation(bin_size=0.1, min_sep=1, max_sep=100, sep_units='arcmin', bin_slop=0.5)
+    gg = treecorr.G2Correlation(bin_size=0.1, min_sep=1, max_sep=100, 
+                                sep_units='arcmin', bin_slop=0.5)
 
 Building a Catalog from numpy arrays
 ------------------------------------
