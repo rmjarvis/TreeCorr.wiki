@@ -5,8 +5,8 @@ As described in the README.md file, the same functionality that you have from th
 
     import treecorr
     config = treecorr.read_config(config_file)
-    config['file_name'] = file1.dat
-    config['g2_file_name'] = file1.out
+    config['file_name'] = 'file1.dat'
+    config['g2_file_name'] = 'file1.out'
     treecorr.corr2(config)
 
 However, this isn't exactly a huge improvement over using the executable itself.  Basically, it allows for an alternative way to set the configuration parameters, but not much beyond that.  The utility of the python module becomes more apparent if we drill down one level and see what the `corr2` function is doing.  
