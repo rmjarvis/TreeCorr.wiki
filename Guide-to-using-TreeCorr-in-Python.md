@@ -68,9 +68,7 @@ See the doc string for `Catalog` for more information.
 Other Correlations
 ------------------
 
-The other kinds of correlations each have their own class, all of which are subclasses of `BinnedCorr2`, which isn't usable directly, but you can look at the doc string of that for some more information about how to construct the derived classes without using a config dict.  There are some required parameters, but you can pass them as kwargs rather than put them in a dict.
-
-The various Correlation classes are:
+The other kinds of correlations each have their own class:
 
     G2Correlation  # shear-shear  (e.g. cosmic shear)
     N2Correlation  # count-count  (normal LSS correlation)
@@ -79,11 +77,11 @@ The various Correlation classes are:
     NKCorrelation  # count-kappa  (i.e. <kappa>(R))
     KGCorrelation  # kappa-gamma
 
-You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option.  Just the cross-correlation.
+You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option, of course, just the cross-correlation.
 
 The other main difference between these other correlation classes from G2 is that there is only a single correlation function, so it is called `xi` rather than `xip` and `xim`.  
 
-And N2 does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
+Also, N2 does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
 
 Using random catalogs
 ---------------------
@@ -107,7 +105,7 @@ The NG and NK classes also have a `calculateXi` method to allow for the use of c
 
 Furthermore, the `process` functions can take lists of Catalogs if desired, in which case it will do all the possible combinations.  This is especially relevant for doing randoms, since the statistics get better if you generate several randoms and do all the correlations to beat down the noise.
 
-    rand_list = [ treecorr.Catalog(f,config) for f in rand_list ]
+    rand_list = [ treecorr.Catalog(f,config) for f in rand_files ]
     dr.process(data, rand_list)
     rr.process(rand_list)
 
