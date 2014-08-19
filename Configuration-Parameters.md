@@ -106,6 +106,15 @@ Here are the valid configuration parameters for controlling what corr2 does:
     But for x,y, you can ignore all the unit issues, in which case the 
     output distances will be in the same units as the input positions.
 
+- `r_col` = (int/str) Which column to use for r.
+
+    When using spherical coordinates, ra,dec, you can optionally provide a 
+    distance to the object.  In this case, the calculation will be done in 
+    three dimensions rather than just in angular distances.  The distances
+    between objects will be the 3d Euclidean distance, so you should define
+    your r values appropriately, given whatever cosmology you are assuming.
+
+    `r_col` is invalid in conjunction with `x_col`, `y_col`.
 
 - `g1_col` = (int/str) Which column to use for g1
 - `g2_col` = (int/str) Which column to use for g2
@@ -150,6 +159,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
 - `y_hdu` = (int) Which HDU to use for the `y_col`
 - `ra_hdu` = (int) Which HDU to use for the `ra_col`
 - `dec_hdu` = (int) Which HDU to use for the `dec_col`
+- `r_hdu` = (int) Which HDU to use for the `r_col`
 - `g1_hdu` = (int) Which HDU to use for the `g1_col`
 - `g2_hdu` = (int) Which HDU to use for the `g2_col`
 - `k_hdu` = (int) Which HDU to use for the `k_col`
@@ -219,7 +229,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
 - `sep_units` = (str, default=None) The units to use for `min_sep` and `max_sep`.
 
-    `sep_units` is also the units of R in the output file.  For Ra, Dec values, 
+    `sep_units` is also the units of R in the output file.  For ra, dec values, 
     you should always specify `sep_units` explicitly to indicate what angular
     units you want to use for the separations.  But if your catalogs use x,y,
     or if you specify 3-d correlations with r, then the output separations are
