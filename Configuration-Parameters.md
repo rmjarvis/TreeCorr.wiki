@@ -95,15 +95,16 @@ Here are the valid configuration parameters for controlling what corr2 does:
     the first column (not 0!).  
     For FITS files, the columns are specified by name, not number.
 
-- `x_units` = (str, default=arcsec) The units of x values.
-- `y_units` = (str, default=arcsec) The units of y values.
+- `x_units` = (str, default=None) The units of x values.
+- `y_units` = (str, default=None) The units of y values.
 - `ra_units` = (str) The units of ra values.
 - `dec_units` = (str) The units of dec values.
 
     All distances on the sky include a "units" parameter to specify what in 
     units the values are specified.  Options for units are radians, hours, 
-    degrees, arcmin, arcsec.  If omitted, arcsec is assumed if you are using 
-    x,y.  But for ra, dec the units field is required.
+    degrees, arcmin, arcsec.  For ra, dec the units field is required.
+    But for x,y, you can ignore all the unit issues, in which case the 
+    output distances will be in the same units as the input positions.
 
 
 - `g1_col` = (int/str) Which column to use for g1
@@ -216,11 +217,13 @@ Here are the valid configuration parameters for controlling what corr2 does:
     bins is an integer.  So the code will increase `max_sep` slightly to make
     sure the total range is an integer number of bins.
 
-- `sep_units` = (str, default=arcsec) The units to use for `min_sep` and `max_sep`.
+- `sep_units` = (str, default=None) The units to use for `min_sep` and `max_sep`.
 
-    `sep_units` is also the units of R in the output file.  The default only
-    makes sense if using x,y.  For Ra, Dec values, you need to specify
-    `sep_units` explicitly.
+    `sep_units` is also the units of R in the output file.  For Ra, Dec values, 
+    you should always specify `sep_units` explicitly to indicate what angular
+    units you want to use for the separations.  But if your catalogs use x,y,
+    or if you specify 3-d correlations with r, then the output separations are
+    in the same units as the input positions.
 
 - `bin_slop` = (float, default=1) The fraction of a bin width by which it is 
     ok to let the pairs miss the correct bin.
