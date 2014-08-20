@@ -150,8 +150,8 @@ Here are the valid configuration parameters for controlling what corr2 does:
     If `ok_flag` is set, then objects with `(flag & ~ok_flag != 0)` will be ignored.
     The default is equivalent to `ok_flag = 0`, which ignores any flag != 0.
 
-- `flip_g1` = (bool, default=false) Whether to flip the sign of g1.  
-  `flip_g2` = (bool, default=false) Whether to flip the sign of g2.
+- `flip_g1` = (bool, default=False) Whether to flip the sign of g1.  
+  `flip_g2` = (bool, default=False) Whether to flip the sign of g2.
 
     Sometimes there are issues with the sign conventions of gamma.  If you 
     need to flip the sign of g1 or g2, you may do that with `flip_g1` or `flip_g2` 
@@ -238,7 +238,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
     Note, if you set `bin_slop=0`, then the code will effectively do a brute-force
     calculation, since it will branch all the way to each leaf of the tree.
 
-- `pairwise` = (bool, default=false) Whether to do a pair-wise cross-correlation 
+- `pairwise` = (bool, default=False) Whether to do a pair-wise cross-correlation 
     of the corresponding lines in the two catalogs, rather than correlating
     all lines in one with all the lines in the other.
            
@@ -284,13 +284,13 @@ CAVEAT: The error estimates for all quantities only include the propagation
         for cross-correlations, they may be different.
 
 
-- `n2_statistic` = (str, default=compensated) Which statistic to use for xi as
+- `n2_statistic` = (str, default='compensated') Which statistic to use for xi as
     the estimator of the NN correlation function.  
 
     Options are:
-    - "compensated" is the now-normal Landy-Szalay statistic:  
+    - 'compensated' is the now-normal Landy-Szalay statistic:  
       xi = (NN-2NR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
-    - "simple" is the older version: xi = (NN/RR - 1)
+    - 'simple' is the older version: xi = (NN/RR - 1)
 
 
 - `ng_file_name` = (str) The output filename for point-shear correlation function.
@@ -309,12 +309,12 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `npairs` = The total number of pairs in each bin.
 
 
-- `ng_statistic` = (str, default=compensated if `rand_files` is given, otherwise 
-    simple) Which statistic to use for the mean shear as the 
+- `ng_statistic` = (str, default='compensated' if `rand_files` is given, otherwise 
+    'simple') Which statistic to use for the mean shear as the 
     estimator of the NG correlation function. 
 
     Options are:
-    - "compensated" is simiar to the Landy-Szalay statistic:  
+    - 'compensated' is simiar to the Landy-Szalay statistic:  
       Define:
       - NG = Sum(gamma around data points)  
       - RG = Sum(gamma around random points), scaled to be equivalent in
@@ -322,7 +322,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       - npairs = number of pairs in NG.  
 
       Then this statistic is `<gamT>` = (NG-RG)/npairs
-    - "simple" is the normal version: `<gamT>` = NG/npairs
+    - 'simple' is the normal version: `<gamT>` = NG/npairs
 
 
 - `g2_file_name` = (str) The output filename for shear-shear correlation function.
@@ -366,12 +366,12 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `npairs` = The total number of pairs in each bin.
 
 
-- `nk_statistic` = (str, default=compensated if `rand_files` is given, otherwise 
-    simple) Which statistic to use for the mean shear as the 
+- `nk_statistic` = (str, default='compensated' if `rand_files` is given, otherwise 
+    'simple') Which statistic to use for the mean shear as the 
     estimator of the NK correlation function. 
 
     Options are:
-    - "compensated" is simiar to the Landy-Szalay statistic:  
+    - 'compensated' is simiar to the Landy-Szalay statistic:  
       Define:
       - NK = Sum(kappa around data points)  
       - RK = Sum(kappa around random points), scaled to be equivalent in
@@ -379,7 +379,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       - npairs = number of pairs in NK.  
 
       Then this statistic is `<kappa>` = (NK-RK)/npairs
-    - "simple" is the normal version: `<kappa>` = NK/npairs
+    - 'simple' is the normal version: `<kappa>` = NK/npairs
 
 
 - `k2_file_name` = (str) The output filename for kappa-kappa correlation function.
@@ -447,7 +447,7 @@ functions.
         the given radius R.
     - `sig_gam` = The 1-sigma error bar for <Gam^2>.
 
-- `m2_uform` = (str, default=Crittenden) The function form of the aperture
+- `m2_uform` = (str, default='Crittenden') The function form of the aperture
 
     The form of the aperture mass statistic popularized by Schneider is
 
@@ -465,10 +465,10 @@ functions.
     
     The `m2_uform` parameter allows you to switch between the two forms,
     at least for 2-point applications.  (You will get an error if you
-    try to use Schneider with the m3 output.)
+    try to use 'Schneider' with the m3 output.)
 
 
-- `nm_file_name` = (str) The output filename for <N Map> and related values.
+- `nm_file_name` = (str) The output filename for `<N Map>` and related values.
 
     This file outputs the correlation of the aperture mass with the 
     aperture-smoothed density field, derived from the point-shear correlation 
@@ -483,10 +483,10 @@ functions.
     - `sig_nmap` = The 1-sigma error bar for these values.
 
 
-- `norm_file_name` = (str) The output filename for <N Map>^2/<N^2><Map^2>
+- `norm_file_name` = (str) The output filename for `<N Map>^2/<N^2><Map^2>`
     and related values.
 
-    This file outputs the <N Map> values normalized by <N^2><Map^2>.  This 
+    This file outputs the `<N Map>` values normalized by `<N^2><Map^2>`.  This 
     provides an estimate of the correlation coefficient, r.
         
     The output columns are:
@@ -524,13 +524,13 @@ functions.
     specified with the `-l` command line argument.
 
 
-- `num_threads` = (int, default=auto) How many (OpenMP) threads should be used.
+- `num_threads` = (int, default=None) How many (OpenMP) threads should be used.
 
     The default is to let OpenMP determine an appropriate number of threads 
     automatically.  Usually this matches the number of cores your system has.
 
 
-- `split_method` = (str, default=mean) Which method to use for splitting cells.
+- `split_method` = (str, default='mean') Which method to use for splitting cells.
 
     When building the tree, there are three choices for how to split a set
     of points into two chld cells.  The direction is always taken to be the 
