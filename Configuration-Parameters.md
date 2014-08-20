@@ -316,11 +316,12 @@ CAVEAT: The error estimates for all quantities only include the propagation
 
     Options are:
     - "compensated" is simiar to the Landy-Szalay statistic:  
-        Let NG = Sum(gamma around data points)  
-            RG = Sum(gamma around random points), scaled to be equivalent in
-                    effective number as the number of pairs in NG.  
-            npairs = number of pairs in NG.  
-        Then this statistic is <gamma> = (NG-RG)/npairs
+      Define:
+           NG = Sum(gamma around data points)  
+           RG = Sum(gamma around random points), scaled to be equivalent in
+                effective number as the number of pairs in NG.  
+           npairs = number of pairs in NG.  
+      Then this statistic is <gamma> = (NG-RG)/npairs
     - "simple" is the normal version: <gamma> = NG/npairs
 
 
