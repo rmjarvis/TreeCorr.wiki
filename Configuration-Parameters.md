@@ -1,5 +1,5 @@
 Here are the valid configuration parameters for controlling what corr2 does:
-$latex r=e^{i \pi}$
+`$latex r=e^{i \pi}$`
 
 ### Parameters about the input file
 
