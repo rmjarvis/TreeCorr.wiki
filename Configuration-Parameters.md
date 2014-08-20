@@ -31,7 +31,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
     `file_name2` should be the catalog of source shear values.
 
 - `rand_file_name` = (str or list) If necessary, a list of random files with the 
-    same masking as the `file_name` catalog.  
+    same masking as the `file_name` catalog.
 - `rand_file_name2` = (str or list) If necessary, a list of random files with the 
     same masking as the `file_name2` catalog.
 
@@ -44,10 +44,10 @@ Here are the valid configuration parameters for controlling what corr2 does:
     `rand_file_name` may also be used for NG and NK correlations, but it is not
     required in those cases.
  
-- `file_list` = (str) A text file with file names in lieu of `file_name`.  
-- `file_list2` = (str) A text file with file names in lieu of `file_name2`.  
-- `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.  
-- `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.  
+- `file_list` = (str) A text file with file names in lieu of `file_name`.
+- `file_list2` = (str) A text file with file names in lieu of `file_name2`.
+- `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.
+- `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.
 
     If you have a list of file names, it may be cumbersome to list them all
     in the `file_name` (etc) parameter.  It may be easier to do something like
@@ -70,9 +70,11 @@ Here are the valid configuration parameters for controlling what corr2 does:
     comment lines usually begin with '#', but you may specify something 
     different if necessary.
 
-- `hdu` = (int) Normally if you are using a fits file, the binary fits table is
+- `hdu` = (int, default=1) The HDU to use for a binary fits table.
+
+    Normally if you are using a fits file, the binary fits table is
     taken from the first extension, HDU 1.  If you want to read from a
-    different HDU, you can specify which one to use with the hdu parameter.
+    different HDU, you can specify which one to use here.
 
 - `first_row` = (int, default=1)
 - `last_row` = (int, default=-1)
@@ -95,12 +97,9 @@ Here are the valid configuration parameters for controlling what corr2 does:
     the first column (not 0!).  
     For FITS files, the columns are specified by name, not number.
 
-- `x_units` = (str, default=None) The units of x values.
-
-  `y_units` = (str, default=None) The units of y values.
-
-  `ra_units` = (str) The units of ra values.
-
+- `x_units` = (str, default=None) The units of x values.  
+  `y_units` = (str, default=None) The units of y values.  
+  `ra_units` = (str) The units of ra values.  
   `dec_units` = (str) The units of dec values.
 
     All distances on the sky include a "units" parameter to specify what in 
