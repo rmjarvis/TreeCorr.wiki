@@ -276,21 +276,22 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
         Technically, since we bin in log(R), this is really exp( <log(R)> ).
-    - `omega` = The NN correlation function.
-    - `sig_omega` = The 1-sigma error bar for omega.
+    - `xi` = The NN correlation function.
+    - `sig_xi` = The 1-sigma error bar for xi.
     - `NN`, `RR` = The raw numbers of pairs for the data and randoms
     - `NR`, `RN` (if `n2_statistic=compensated`) = The cross terms between data and 
         random.  Note: For an auto-correlation, NR and RN are identical, but 
         for cross-correlations, they may be different.
 
 
-- `n2_statistic` = (str, default=compensated) Which statistic to use for omega as
+- `n2_statistic` = (str, default=compensated) Which statistic to use for xi as
     the estimator of the NN correlation function.  
 
     Options are:
-    - "compensated" is the now-normal Landy-Szalay statistic:
-        xi = (NN-2NR+RR)/RR, or for cross-correlations, (NN-NR-RN+RR)/RR
-    - "simple" is the older version: omega = (NN/RR - 1)
+    - "compensated" is the now-normal Landy-Szalay statistic:  
+        xi = (NN-2NR+RR)/RR  
+        or for cross-correlations, xi = (NN-NR-RN+RR)/RR
+    - "simple" is the older version: xi = (NN/RR - 1)
 
 
 - `ng_file_name` = (str) The output filename for point-shear correlation function.
@@ -314,11 +315,11 @@ CAVEAT: The error estimates for all quantities only include the propagation
     estimator of the NG correlation function. 
 
     Options are:
-    - "compensated" is simiar to the Landy-Szalay statistic:
-        Let NG = Sum(gamma around data points)
+    - "compensated" is simiar to the Landy-Szalay statistic:  
+        Let NG = Sum(gamma around data points)  
             RG = Sum(gamma around random points), scaled to be equivalent in
-                    effective number as the number of pairs in NG.
-            npairs = number of pairs in NG.
+                    effective number as the number of pairs in NG.  
+            npairs = number of pairs in NG.  
         Then this statistic is <gamma> = (NG-RG)/npairs
     - "simple" is the normal version: <gamma> = NG/npairs
 
@@ -369,11 +370,11 @@ CAVEAT: The error estimates for all quantities only include the propagation
     estimator of the NK correlation function. 
 
     Options are:
-    - "compensated" is simiar to the Landy-Szalay statistic:
-        Let NK = Sum(kappa around data points)
+    - "compensated" is simiar to the Landy-Szalay statistic:  
+        Let NK = Sum(kappa around data points)  
             RK = Sum(kappa around random points), scaled to be equivalent in
-                effective number as the number of pairs in NK.
-            npairs = number of pairs in NK.
+                effective number as the number of pairs in NK.  
+            npairs = number of pairs in NK.  
         Then this statistic is <kappa> = (NK-RK)/npairs
     - "simple" is the normal version: <kappa> = NK/npairs
 
@@ -446,11 +447,15 @@ functions.
 - `m2_uform` = (str, default=Crittenden) The function form of the aperture
 
     The form of the aperture mass statistic popularized by Schneider is
+
         U = 9/Pi (1-r^2) (1/3-r^2)
         Q = 6/Pi r^2 (1-r^2)
+
     However, in many ways the form used by Crittenden:
+
         U = 1/2Pi (1-r^2) exp(-r^2/2)
         Q = 1/4Pi r^2 exp(-r^2/2)
+
     is easier to use.  For example, the skewness of the aperture mass
     has a closed form solution in terms of the 3-point function for the 
     Crittenden form, but no such formula is known for the Schneider form.
