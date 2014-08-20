@@ -31,7 +31,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
     `file_name2` should be the catalog of source shear values.
 
 - `rand_file_name` = (str or list) If necessary, a list of random files with the 
-    same masking as the `file_name` catalog.
+    same masking as the `file_name` catalog.  
 - `rand_file_name2` = (str or list) If necessary, a list of random files with the 
     same masking as the `file_name2` catalog.
 
