@@ -31,8 +31,8 @@ Here are the valid configuration parameters for controlling what corr2 does:
     `file_name2` should be the catalog of source shear values.
 
 - `rand_file_name` = (str or list) If necessary, a list of random files with the 
-    same masking as the `file_name` catalog.
-- `rand_file_name2` = (str or list) If necessary, a list of random files with the 
+    same masking as the `file_name` catalog.  
+  `rand_file_name2` = (str or list) If necessary, a list of random files with the 
     same masking as the `file_name2` catalog.
 
     When doing NN correlations, you need to account for masks and variable
@@ -44,10 +44,10 @@ Here are the valid configuration parameters for controlling what corr2 does:
     `rand_file_name` may also be used for NG and NK correlations, but it is not
     required in those cases.
  
-- `file_list` = (str) A text file with file names in lieu of `file_name`.
-- `file_list2` = (str) A text file with file names in lieu of `file_name2`.
-- `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.
-- `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.
+- `file_list` = (str) A text file with file names in lieu of `file_name`.  
+  `file_list2` = (str) A text file with file names in lieu of `file_name2`.  
+  `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.  
+  `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.
 
     If you have a list of file names, it may be cumbersome to list them all
     in the `file_name` (etc) parameter.  It may be easier to do something like
@@ -55,10 +55,10 @@ Here are the valid configuration parameters for controlling what corr2 does:
     file names to use.  Of course, it is an error to specify both `file_list`
     and `file_name` (or any of the other corresponding pairs).
 
-- `file_type` = (ASCII or FITS) The file type of the input files.
-- `delimiter` = (str, default = '\0') The delimeter between input values in an 
-    ASCII catalog.
-- `comment_marker` = (str, default = '#') The first (non-whitespace) character 
+- `file_type` = (ASCII or FITS) The file type of the input files.  
+  `delimiter` = (str, default = '\0') The delimeter between input values in an 
+    ASCII catalog.  
+  `comment_marker` = (str, default = '#') The first (non-whitespace) character 
     of comment lines in an input ASCII catalog.
 
     The default file type is normally ASCII.  However, if the file name 
@@ -76,19 +76,19 @@ Here are the valid configuration parameters for controlling what corr2 does:
     taken from the first extension, HDU 1.  If you want to read from a
     different HDU, you can specify which one to use here.
 
-- `first_row` = (int, default=1)
-- `last_row` = (int, default=-1)
+- `first_row` = (int, default=1).  
+  `last_row` = (int, default=-1).
 
     You can optionally not use all the rows in the input file.
     You may specify `first_row`, `last_row`, or both to limit the rows being used.
     The rows are numbered starting with 1.  If `last_row` is not positive, it 
     means to use all the rows (starting with `first_row`).
 
-- `x_col` = (int/str) Which column to use for x
-- `y_col` = (int/str) Which column to use for y
-- `ra_col` = (int/str) Which column to use for ra
-- `dec_col` = (int/str) Which column to use for dec
-
+- `x_col` = (int/str) Which column to use for x.  
+  `y_col` = (int/str) Which column to use for y.  
+  `ra_col` = (int/str) Which column to use for ra.  
+  `dec_col` = (int/str) Which column to use for dec.
+ 
     For the positions of the objects, you can specify either x,y values, which 
     imply a flat-sky approximation has already been performed (or ignored),
     or ra,dec values, which are of course positions on the curved sky.
@@ -118,8 +118,8 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
     `r_col` is invalid in conjunction with `x_col`, `y_col`.
 
-- `g1_col` = (int/str) Which column to use for g1
-- `g2_col` = (int/str) Which column to use for g2
+- `g1_col` = (int/str) Which column to use for g1. 
+  `g2_col` = (int/str) Which column to use for g2.
 
     If you are doing one of the shear correlation functions (i.e. NG, KG, GG),
     then you need to specify the shear estimates of the corresponding galaxies.
@@ -127,20 +127,20 @@ Here are the valid configuration parameters for controlling what corr2 does:
     unbiases estimators of g1,g2, so they are allowed to exceed |g| = 1.
     (This is required for some methods to produce unbiased estimates.
 
-- `k_col` = (int/str) Which column to use for kappa 
+- `k_col` = (int/str) Which column to use for kappa.
 
     If you are doing one of the kappa correlation functions (i.e. NK, KG, KK),
     then you need to specify the column to use for kappa.  While kappa is 
     nominally the lensing convergence, it could really be any scalar quantity,
     like temperature, size, etc.
     
-- `w_col` = (int/str) Which column to use for the weight (if any)
+- `w_col` = (int/str) Which column to use for the weight (if any).
 
     The weight column is optional. If omitted, all weights are taken to be 1.
 
-- `flag_col` = (int/str) Which column to use for the weight (if any)
-- `ignore_flag` = (int) What flag(s) should be ignored.
-- `ok_flag` = (int) What flag(s) are ok to use.
+- `flag_col` = (int/str) Which column to use for the weight (if any).  
+  `ignore_flag` = (int) What flag(s) should be ignored.  
+  `ok_flag` = (int) What flag(s) are ok to use.
 
     The code can be set to ignore objects with a particular flag value if desired.
     Some codes output a flag along with the shear value.  Typically any flag != 0
@@ -150,28 +150,28 @@ Here are the valid configuration parameters for controlling what corr2 does:
     If `ok_flag` is set, then objects with `(flag & ~ok_flag != 0)` will be ignored.
     The default is equivalent to `ok_flag = 0`, which ignores any flag != 0.
 
-- `flip_g1` = (bool, default=false) Whether to flip the sign of g1
-- `flip_g2` = (bool, default=false) Whether to flip the sign of g2
+- `flip_g1` = (bool, default=false) Whether to flip the sign of g1.  
+  `flip_g2` = (bool, default=false) Whether to flip the sign of g2.
 
     Sometimes there are issues with the sign conventions of gamma.  If you 
     need to flip the sign of g1 or g2, you may do that with `flip_g1` or `flip_g2` 
     (or both).
 
-- `x_hdu` = (int) Which HDU to use for the `x_col`
-- `y_hdu` = (int) Which HDU to use for the `y_col`
-- `ra_hdu` = (int) Which HDU to use for the `ra_col`
-- `dec_hdu` = (int) Which HDU to use for the `dec_col`
-- `r_hdu` = (int) Which HDU to use for the `r_col`
-- `g1_hdu` = (int) Which HDU to use for the `g1_col`
-- `g2_hdu` = (int) Which HDU to use for the `g2_col`
-- `k_hdu` = (int) Which HDU to use for the `k_col`
-- `w_hdu` = (int) Which HDU to use for the `w_col`
-- `flag_hdu` = (int) Which HDU to use for the `flag_col`
+- `x_hdu` = (int) Which HDU to use for the `x_col`.  
+  `y_hdu` = (int) Which HDU to use for the `y_col`.  
+  `ra_hdu` = (int) Which HDU to use for the `ra_col`.  
+  `dec_hdu` = (int) Which HDU to use for the `dec_col`.  
+  `r_hdu` = (int) Which HDU to use for the `r_col`.  
+  `g1_hdu` = (int) Which HDU to use for the `g1_col`.  
+  `g2_hdu` = (int) Which HDU to use for the `g2_col`.  
+  `k_hdu` = (int) Which HDU to use for the `k_col`.  
+  `w_hdu` = (int) Which HDU to use for the `w_col`.  
+  `flag_hdu` = (int) Which HDU to use for the `flag_col`.
 
     If you want to use an HDU other than the first one, normally you would 
-    specify which fits extension to use with the hdu parameter.  However, if 
+    specify which fits extension to use with the `hdu` parameter.  However, if 
     different columns need to come from different HDUs, then you can override
-    the default (given by hdu or 1 if there is no hdu parameter) for each
+    the default (given by `hdu` or 1 if there is no `hdu` parameter) for each
     column separately.  
 
 ***
@@ -196,29 +196,14 @@ Here are the valid configuration parameters for controlling what corr2 does:
   the column name or number for the file to which it does apply.
 
 ***
- 
-- `pairwise` = (bool, default=false) Whether to do a pair-wise cross-correlation 
-    of the corresponding lines in the two files, rather than correlating
-    all lines in one with all the lines in the other.
-           
-    That is, the data in each (non-comment) line of the first file is 
-    correlated with the same corresponding line in the second file.  This only 
-    applies to cross-correlations.  
-
-    An example of why this might be useful is to measure the tangent shear
-    of galaxies around the field center of the exposures in which they were
-    observed.  You can build a catalog of the field centers corresponding to
-    each galaxy in the catalog, then a pairwise correlation option will only 
-    use the corresponding centers where the galaxy was observed, rather than
-    using all the field centers in the whole survey.
-
 
 ### Parameters about the binned correlation function to be calculated
+ 
 
-- `min_sep` = (float) The minimum separation to include in the output.
-- `max_sep` = (float) The maximum separation to include in the output.
-- `nbins` = (int) The number of output bins to use.
-- `bin_size` = (float) The size of the output bins in log(sep).
+- `min_sep` = (float) The minimum separation to include in the output.  
+  `max_sep` = (float) The maximum separation to include in the output.  
+  `nbins` = (int) The number of output bins to use.  
+  `bin_size` = (float) The size of the output bins in log(sep).
 
     The bins for the histogram may be defined by setting any 3 of the above 4 
     parameters.  The fourth one is automatically calculated from the values
@@ -252,6 +237,21 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
     Note, if you set `bin_slop=0`, then the code will effectively do a brute-force
     calculation, since it will branch all the way to each leaf of the tree.
+
+- `pairwise` = (bool, default=false) Whether to do a pair-wise cross-correlation 
+    of the corresponding lines in the two catalogs, rather than correlating
+    all lines in one with all the lines in the other.
+           
+    That is, the data from each row in the first catalog is correlated with the
+    corresponding row in the second catalog.  This only applies to cross-correlations.  
+
+    An example of why this might be useful is to measure the tangent shear
+    of galaxies around the field center of the exposures in which they were
+    observed.  You can build a catalog of the field centers corresponding to
+    each galaxy in the catalog, then a pairwise correlation option will only 
+    use the corresponding centers where the galaxy was observed, rather than
+    using all the field centers in the whole survey.
+
 
 
 ### Parameters about the output file(s)
