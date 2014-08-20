@@ -289,7 +289,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
 
     Options are:
     - "compensated" is the now-normal Landy-Szalay statistic:  
-        xi = (NN-2NR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
+      xi = (NN-2NR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
     - "simple" is the older version: xi = (NN/RR - 1)
 
 
@@ -316,12 +316,10 @@ CAVEAT: The error estimates for all quantities only include the propagation
     Options are:
     - "compensated" is simiar to the Landy-Szalay statistic:  
       Define:
-
-           NG = Sum(gamma around data points)  
-           RG = Sum(gamma around random points), scaled to be equivalent in
-                effective number as the number of pairs in NG.  
-           npairs = number of pairs in NG.  
-
+      - NG = Sum(gamma around data points)  
+      - RG = Sum(gamma around random points), scaled to be equivalent in
+             effective number as the number of pairs in NG.  
+      - npairs = number of pairs in NG.  
       Then this statistic is <gamma> = (NG-RG)/npairs
     - "simple" is the normal version: <gamma> = NG/npairs
 
@@ -374,11 +372,10 @@ CAVEAT: The error estimates for all quantities only include the propagation
     Options are:
     - "compensated" is simiar to the Landy-Szalay statistic:  
       Define:
-
-          NK = Sum(kappa around data points)  
-          RK = Sum(kappa around random points), scaled to be equivalent in
-               effective number as the number of pairs in NK.  
-          npairs = number of pairs in NK.  
+      - NK = Sum(kappa around data points)  
+      - RK = Sum(kappa around random points), scaled to be equivalent in
+             effective number as the number of pairs in NK.  
+      - npairs = number of pairs in NK.  
       Then this statistic is <kappa> = (NK-RK)/npairs
     - "simple" is the normal version: <kappa> = NK/npairs
 
