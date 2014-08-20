@@ -1,4 +1,5 @@
 Here are the valid configuration parameters for controlling what corr2 does:
+$r=e^{i \pi}$
 
 ### Parameters about the input file
 
