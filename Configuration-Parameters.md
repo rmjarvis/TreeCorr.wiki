@@ -320,6 +320,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       - RG = Sum(gamma around random points), scaled to be equivalent in
              effective number as the number of pairs in NG.  
       - npairs = number of pairs in NG.  
+
       Then this statistic is <gamma> = (NG-RG)/npairs
     - "simple" is the normal version: <gamma> = NG/npairs
 
@@ -376,6 +377,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       - RK = Sum(kappa around random points), scaled to be equivalent in
              effective number as the number of pairs in NK.  
       - npairs = number of pairs in NK.  
+
       Then this statistic is <kappa> = (NK-RK)/npairs
     - "simple" is the normal version: <kappa> = NK/npairs
 
