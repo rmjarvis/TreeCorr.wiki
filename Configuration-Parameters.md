@@ -96,9 +96,12 @@ Here are the valid configuration parameters for controlling what corr2 does:
     For FITS files, the columns are specified by name, not number.
 
 - `x_units` = (str, default=None) The units of x values.
-- `y_units` = (str, default=None) The units of y values.
-- `ra_units` = (str) The units of ra values.
-- `dec_units` = (str) The units of dec values.
+
+  `y_units` = (str, default=None) The units of y values.
+
+  `ra_units` = (str) The units of ra values.
+
+  `dec_units` = (str) The units of dec values.
 
     All distances on the sky include a "units" parameter to specify what in 
     units the values are specified.  Options for units are radians, hours, 
