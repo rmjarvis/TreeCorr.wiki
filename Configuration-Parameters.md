@@ -110,7 +110,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
     When using spherical coordinates, ra,dec, you can optionally provide a 
     distance to the object.  In this case, the calculation will be done in 
-    three dimensions rather than just in angular distances.  The distances
+    three dimensional distances rather than angular distances.  The distances
     between objects will be the 3d Euclidean distance, so you should define
     your r values appropriately, given whatever cosmology you are assuming.
 
