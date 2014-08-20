@@ -275,7 +275,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     The output columns are:
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really exp( <log(R)> ).
+        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
     - `xi` = The NN correlation function.
     - `sig_xi` = The 1-sigma error bar for xi.
     - `NN`, `RR` = The raw numbers of pairs for the data and randoms
@@ -301,10 +301,10 @@ CAVEAT: The error estimates for all quantities only include the propagation
     The output columns are:
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really exp( <log(R)> ).
+        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
     - `<gamT>` = The mean tangential shear with respect to the point in question.
     - `<gamX>` = The shear component 45 degrees from the tangential direction.
-    - `sig` = The 1-sigma error bar for <gamT> and <gamX>.
+    - `sig` = The 1-sigma error bar for `<gamT>` and `<gamX>`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
@@ -332,18 +332,18 @@ CAVEAT: The error estimates for all quantities only include the propagation
     The output columns are:
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really exp( <log(R)> ).
-    - `xi+` = <g1 g1 + g2 g2> where g1 and g2 are measured with respect to the
+        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
+    - `xi+` = `<g1 g1 + g2 g2>` where g1 and g2 are measured with respect to the
         line joining the two galaxies.
-    - `xi-` = <g1 g1 - g2 g2> where g1 and g2 are measured with respect to the
+    - `xi-` = `<g1 g1 - g2 g2>` where g1 and g2 are measured with respect to the
         line joining the two galaxies.
-    - `xi+_im` = <g2 g1 - g1 g2>.  In the formulation of `xi+` using complex 
+    - `xi+_im` = `<g2 g1 - g1 g2>`.  In the formulation of `xi+` using complex 
         numbers, this is the imaginary component. 
         It should normally be consistent with zero, especially for an
         auto-correlation, because if every pair were counted twice to 
         get each galaxy in both positions, then this would come out 
         exactly zero.
-    - `xi-_im` = <g2 g1 + g1 g2>.  In the formulation of `xi-` using complex 
+    - `xi-_im` = `<g2 g1 + g1 g2>`.  In the formulation of `xi-` using complex 
         numbers, this is the imaginary component.
         It should be consistent with zero for parity invariant shear 
         fields.
@@ -359,9 +359,9 @@ CAVEAT: The error estimates for all quantities only include the propagation
     The output columns are:
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really exp( <log(R)> ).
+        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
     - `<kappa>` = The mean kappa this distance from the foreground points.
-    - `sig` = The 1-sigma error bar for <kappa>.
+    - `sig` = The 1-sigma error bar for `<kappa>`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
@@ -390,8 +390,8 @@ CAVEAT: The error estimates for all quantities only include the propagation
     The output columns are:
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really exp( <log(R)> ).
-    - `xi` = The correlation function <k k> 
+        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
+    - `xi` = The correlation function `<k k>` 
     - `sig_xi` = The 1-sigma error bar for xi.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
@@ -406,11 +406,11 @@ CAVEAT: The error estimates for all quantities only include the propagation
     The output columns are:
     - `R_nominal` = The center of the bin
     - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really exp( <log(R)> ).
+        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
     - `<kgamT>` = The kappa-weighted mean tangential shear.
     - `<kgamX>` = The kappa-weighted shear component 45 degrees from the 
         tangential direction.
-    - `sig` = The 1-sigma error bar for <kgamT> and <kgamX>.
+    - `sig` = The 1-sigma error bar for `<kgamT>` and `<kgamX>`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
@@ -445,7 +445,7 @@ functions.
     - `sig_map` = The 1-sigma error bar for these values.
     - `<Gam^2>` = The variance of the top-hat weighted mean shear in apertures of 
         the given radius R.
-    - `sig_gam` = The 1-sigma error bar for <Gam^2>.
+    - `sig_gam` = The 1-sigma error bar for `<Gam^2>`.
 
 - `m2_uform` = (str, default='Crittenden') The function form of the aperture
 
@@ -497,12 +497,12 @@ functions.
     - `<NMx>` = The corresponding B-mode statistic.
     - `sig_nm` = The 1-sigma error bar for these values.
     - `<N^2>` = The variance of the aperture-weighted galaxy density.
-    - `sig_nm` = The 1-sigma error bar for <N^2>.
+    - `sig_nm` = The 1-sigma error bar for `<N^2>`.
     - `<Map^2>` = The aperture mass variance.
-    - `sig_mm` = The 1-sigma error bar for <Map^2>.
-    - `nmnorm` = <NMap>^2 / (<N^2> <Map^2> )
+    - `sig_mm` = The 1-sigma error bar for `<Map^2>`.
+    - `nmnorm` = `<NMap>^2 / (<N^2> <Map^2>)`
     - `sig_nmnorm` = The 1-sigma error bar for this value.
-    - `nnnorm` = <NN> / <Map^2> 
+    - `nnnorm` = `<NN> / <Map^2>` 
     - `sig_nnnorm` = The 1-sigma error bar for this value.
 
 
