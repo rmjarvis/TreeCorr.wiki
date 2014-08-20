@@ -44,10 +44,10 @@ Here are the valid configuration parameters for controlling what corr2 does:
     `rand_file_name` may also be used for NG and NK correlations, but it is not
     required in those cases.
  
-- `file_list` = (str) A text file with file names in lieu of `file_name`.
-- `file_list2` = (str) A text file with file names in lieu of `file_name2`.
-- `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.
-- `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.
+- `file_list` = (str) A text file with file names in lieu of `file_name`.  
+- `file_list2` = (str) A text file with file names in lieu of `file_name2`.  
+- `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.  
+- `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.  
 
     If you have a list of file names, it may be cumbersome to list them all
     in the `file_name` (etc) parameter.  It may be easier to do something like
