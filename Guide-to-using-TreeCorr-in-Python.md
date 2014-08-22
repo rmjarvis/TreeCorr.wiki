@@ -134,6 +134,6 @@ There is also a `process_auto` method for manually processing auto-correlations 
 Example code
 ------------
 
-Here are pages with example code using the treecorr module that may be useful:
+Here is a page with some example code using the treecorr module that may be useful:
 
 http://nbviewer.ipython.org/github/vvinuv/ipynb/blob/master/TreeCorr.ipynb
