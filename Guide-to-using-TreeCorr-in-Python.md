@@ -18,7 +18,7 @@ The full general version of the function is pretty involved, since it checks for
 
     cat = treecorr.Catalog(file_name, config)
     gg = treecorr.G2Correlation(config)
-    gg.process(cat1)
+    gg.process(cat)
     gg.write(out_file_name)
 
 You can do a cross-correlation between two sets of galaxies very similarly:
