@@ -130,3 +130,10 @@ If you have several pairs of catalogs that you want to accumulate into a single 
     ng.finalize(varg)
 
 There is also a `process_auto` method for manually processing auto-correlations and `process_pairwise` for manually processing pairwise correlations.  See the doc strings for these methods for more information.
+
+Example code
+------------
+
+Here are pages with example code using the treecorr module that may be useful:
+
+http://nbviewer.ipython.org/github/vvinuv/ipynb/blob/master/TreeCorr.ipynb
