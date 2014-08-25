@@ -11,6 +11,7 @@ As described in the README.md file, the same functionality that you have from th
 
 However, this isn't exactly a huge improvement over using the executable itself.  Basically, it allows for an alternative way to set the configuration parameters, but not much beyond that.  The utility of the python module becomes more apparent if we drill down one level and see what the `corr2` function is doing.  
 
+
 Shear-shear auto-correlation
 ----------------------------
 
@@ -47,6 +48,7 @@ Also, anywhere that you can pass it a config dict, you can also pass the relevan
     gg = treecorr.G2Correlation(bin_size=0.1, min_sep=1, max_sep=100, 
                                 sep_units='arcmin', bin_slop=0.5)
 
+
 Building a Catalog from numpy arrays
 ------------------------------------
 
@@ -65,6 +67,7 @@ You can optionally provide a weight column as well with `w` if desired.  To have
 
 See the doc string for `Catalog` for more information.
 
+
 Other Correlations
 ------------------
 
@@ -82,6 +85,7 @@ You should see their doc strings for details, but they all work similarly.  For 
 The other main difference between these other correlation classes from G2 is that there is only a single correlation function, so it is called `xi` rather than `xip` and `xim`.  
 
 Also, N2 does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
+
 
 Using random catalogs
 ---------------------
@@ -130,6 +134,15 @@ If you have several pairs of catalogs that you want to accumulate into a single 
     ng.finalize(varg)
 
 There is also a `process_auto` method for manually processing auto-correlations and `process_pairwise` for manually processing pairwise correlations.  See the doc strings for these methods for more information.
+
+
+Complete documentation
+----------------------
+
+Complete documentation based on the doc strings can be found at
+
+http://rmjarvis.github.io/TreeCorr/html/index.html
+
 
 Example code
 ------------
