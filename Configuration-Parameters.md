@@ -268,7 +268,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
         So the error values should always be treated as an underestimate
         of the true error bars.
 
-- `n2_file_name` = (str) The output filename for point-point correlation function.
+- `nn_file_name` = (str) The output filename for point-point correlation function.
 
     This is the normal density two-point correlation function.
         
@@ -279,12 +279,12 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `xi` = The NN correlation function.
     - `sig_xi` = The 1-sigma error bar for xi.
     - `NN`, `RR` = The raw numbers of pairs for the data and randoms
-    - `NR`, `RN` (if `n2_statistic=compensated`) = The cross terms between data and 
+    - `NR`, `RN` (if `nn_statistic=compensated`) = The cross terms between data and 
         random.  Note: For an auto-correlation, NR and RN are identical, but 
         for cross-correlations, they may be different.
 
 
-- `n2_statistic` = (str, default='compensated') Which statistic to use for xi as
+- `nn_statistic` = (str, default='compensated') Which statistic to use for xi as
     the estimator of the NN correlation function.  
 
     Options are:
@@ -325,7 +325,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - 'simple' is the normal version: `<gamT>` = NG/npairs
 
 
-- `g2_file_name` = (str) The output filename for shear-shear correlation function.
+- `gg_file_name` = (str) The output filename for shear-shear correlation function.
 
     This is the shear-shear correlation function, used for cosmic shear.
         
@@ -382,7 +382,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - 'simple' is the normal version: `<kappa>` = NK/npairs
 
 
-- `k2_file_name` = (str) The output filename for kappa-kappa correlation function.
+- `kk_file_name` = (str) The output filename for kappa-kappa correlation function.
 
     This is the kappa-kappa correlation function.  However, k is really any 
     scalar quantity, so it can be used for temperature, size, etc.
