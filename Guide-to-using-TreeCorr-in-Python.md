@@ -6,7 +6,7 @@ As described in the README.md file, the same functionality that you have from th
     import treecorr
     config = treecorr.read_config(config_file)
     config['file_name'] = 'catalog.dat'
-    config['g2_file_name'] = 'g2.out'
+    config['gg_file_name'] = 'gg.out'
     treecorr.corr2(config)
 
 However, this isn't exactly a huge improvement over using the executable itself.  Basically, it allows for an alternative way to set the configuration parameters, but not much beyond that.  The utility of the python module becomes more apparent if we drill down one level and see what the `corr2` function is doing.  
@@ -18,7 +18,7 @@ Shear-shear auto-correlation
 The full general version of the function is pretty involved, since it checks for all the different possible inputs and outputs and does the appropriate thing.  But lets distill out just a simple shear-shear auto-correlation of a single file and see how that would work:
 
     cat = treecorr.Catalog(file_name, config)
-    gg = treecorr.G2Correlation(config)
+    gg = treecorr.GGCorrelation(config)
     gg.process(cat)
     gg.write(out_file_name)
 
@@ -37,7 +37,7 @@ If you would rather not write the results to an output file, but maybe plot them
     varxi = gg.varxi        # The variance of each xi+ or xi- value
                             # taking into account shape noise only
 
-See the doc string for `G2Correlation` for other available attributes.  (Type `help(G2Correlation)`.)
+See the doc string for `GGCorrelation` for other available attributes.  (Type `help(GGCorrelation)`.)
 
 Also, anywhere that you can pass it a config dict, you can also pass the relevant parameters as regular python kwargs.  For example:
 
@@ -45,7 +45,7 @@ Also, anywhere that you can pass it a config dict, you can also pass the relevan
     cat = treecorr.Catalog(file_name, ra_col='RA', dec_col='DEC', 
                            ra_units='hours', dec_units='deg',
                            g1_col='E1', g2_col='E2')
-    gg = treecorr.G2Correlation(bin_size=0.1, min_sep=1, max_sep=100, 
+    gg = treecorr.GGCorrelation(bin_size=0.1, min_sep=1, max_sep=100, 
                                 sep_units='arcmin', bin_slop=0.5)
 
 
@@ -61,7 +61,7 @@ You can also bypass the I/O on the input side as well.
 
     cat = treecorr.Catalog(x=x, y=y, g1=g1, g2=g2)
 
-You always need to include either `x` and `y` or `ra` and `dec`.  Which other columns you need depends on what kind of correlation function you want to calculate from the data.  For G2, you need `g1` and `g2`, but for kappa correlations, you would use `k` instead.  
+You always need to include either `x` and `y` or `ra` and `dec`.  Which other columns you need depends on what kind of correlation function you want to calculate from the data.  For GG, you need `g1` and `g2`, but for kappa correlations, you would use `k` instead.  
 
 You can optionally provide a weight column as well with `w` if desired.  To have the calculation skip some objects (e.g. objects with some kind of flag set), simply provide `w` where those objects have `w[i] = 0`.  
 
@@ -73,30 +73,30 @@ Other Correlations
 
 The other kinds of correlations each have their own class:
 
-    G2Correlation  # shear-shear  (e.g. cosmic shear)
-    N2Correlation  # count-count  (normal LSS correlation)
-    K2Correlation  # kappa-kappa  (or any other scalar field)
+    GGCorrelation  # shear-shear  (e.g. cosmic shear)
+    NNCorrelation  # count-count  (normal LSS correlation)
+    KKCorrelation  # kappa-kappa  (or any other scalar field)
     NGCorrelation  # count-shear  (i.e. <gamma_t>(R))
     NKCorrelation  # count-kappa  (i.e. <kappa>(R))
     KGCorrelation  # kappa-gamma
 
 You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option, of course, just the cross-correlation.
 
-The other main difference between these other correlation classes from G2 is that there is only a single correlation function, so it is called `xi` rather than `xip` and `xim`.  
+The other main difference between these other correlation classes from GG is that there is only a single correlation function, so it is called `xi` rather than `xip` and `xim`.  
 
-Also, N2 does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
+Also, NN does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
 
 
 Using random catalogs
 ---------------------
 
-For the N2 correlations, the raw calculation is not sufficient to produce the real correlation function.  You also need to account for the survey geometry (edges, mask, etc.) by running the same calculation with a random catalog (or several) that have a uniform density, but the same geometry.
+For the NN correlations, the raw calculation is not sufficient to produce the real correlation function.  You also need to account for the survey geometry (edges, mask, etc.) by running the same calculation with a random catalog (or several) that have a uniform density, but the same geometry.
 
     data = treecorr.Catalog(data_file, config)
     rand = treecorr.Catalog(rand_file, config)
-    dd = treecorr.N2Correlation(config)
-    dr = treecorr.N2Correlation(config)
-    rr = treecorr.N2Correlation(config)
+    dd = treecorr.NNCorrelation(config)
+    dr = treecorr.NNCorrelation(config)
+    rr = treecorr.NNCorrelation(config)
     dd.process(data)
     dr.process(data,rand)
     rr.process(rand)
@@ -119,7 +119,7 @@ Manually accumulating the correlation function
 
 For even more control over the calculation, you can drill down one more level into what the `process` functions are doing.  There are typically three steps:
 
-1. Calculate the shear variance or kappa variance as needed (i.e. for anything but N2 correlations).
+1. Calculate the shear variance or kappa variance as needed (i.e. for anything but NN correlations).
 2. Accumulate the correlations into the bins for each auto-correlation and cross-correlation desired.
 3. Finalize the calculation.
 
