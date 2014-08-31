@@ -150,3 +150,5 @@ Example code
 Here is a page with some example code using the treecorr module that may be useful:
 
 http://nbviewer.ipython.org/github/vvinuv/ipynb/blob/master/TreeCorr.ipynb
+
+Note: this sample page was made with version 3.0.2.  I have since changed the name of G2Correlation to GGCorrelation.  Other than that, everything there is still current.
