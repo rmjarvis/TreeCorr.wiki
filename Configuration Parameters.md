@@ -424,7 +424,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
 - `precision` = (int) The number of digits after the decimal in the output.
 
     All output quantities are printed using scientific notation, so this sets 
-    the number of digits output for all values.  The default precision is 3. 
+    the number of digits output for all values.  The default precision is 4. 
     So if you want more (or less) precise values, you can set this to something 
     else. 
 
