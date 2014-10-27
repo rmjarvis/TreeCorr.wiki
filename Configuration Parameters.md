@@ -530,10 +530,10 @@ functions.
     specified with the `-l` command line argument.
 
 
-- `num_threads` = (int, default=None) How many (OpenMP) threads should be used.
+- `num_threads` = (int, default=0) How many (OpenMP) threads should be used.
 
-    The default is to let OpenMP determine an appropriate number of threads 
-    automatically.  Usually this matches the number of cores your system has.
+    The default is to try to determine the number of cpu cores your system has
+    and use that many threads.
 
 
 - `split_method` = (str, default='mean') Which method to use for splitting cells.
