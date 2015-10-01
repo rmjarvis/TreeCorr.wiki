@@ -68,29 +68,44 @@ You can optionally provide a weight column as well with `w` if desired.  To have
 See the doc string for `Catalog` for more information.
 
 
-Other Correlations
-------------------
+Other Two-point Correlations
+----------------------------
 
 The other kinds of correlations each have their own class:
 
-    GGCorrelation  # shear-shear  (e.g. cosmic shear)
     NNCorrelation  # count-count  (normal LSS correlation)
+    GGCorrelation  # shear-shear  (e.g. cosmic shear)
     KKCorrelation  # kappa-kappa  (or any other scalar field)
     NGCorrelation  # count-shear  (i.e. <gamma_t>(R))
     NKCorrelation  # count-kappa  (i.e. <kappa>(R))
-    KGCorrelation  # kappa-gamma
+    KGCorrelation  # kappa-shear
 
-You should see their doc strings for details, but they all work similarly.  For the last three, there is no auto-correlation option, of course, just the cross-correlation.
+You should see their doc strings for details, but they all work similarly.
+For the last three, there is no auto-correlation option, of course, just the cross-correlation.
 
 The other main difference between these other correlation classes from GG is that there is only a single correlation function, so it is called `xi` rather than `xip` and `xim`.  
 
 Also, NN does not have any kind of `xi` attribute.  You need to perform an additional calculation involving random catalogs for that.  See the next section for more details.
 
 
+Three-point Correlations
+------------------------
+
+So far, we have only implemented the auto-correlation three-point functions:
+
+    NNNCorrelation  # count-count-count
+    GGGCorrelation  # shear-shear-shear
+    KKKCorrelation  # kappa-kappa-kappa
+
+These classes are significantly more complicated than the two-point ones, 
+since they have to deal with the geometry of the triangles being binned.
+See their doc strings for more details.
+
+
 Using random catalogs
 ---------------------
 
-For the NN correlations, the raw calculation is not sufficient to produce the real correlation function.  You also need to account for the survey geometry (edges, mask, etc.) by running the same calculation with a random catalog (or several) that have a uniform density, but the same geometry.
+For the NN and NNN correlations, the raw calculation is not sufficient to produce the real correlation function.  You also need to account for the survey geometry (edges, mask, etc.) by running the same calculation with a random catalog (or several) that have a uniform density, but the same geometry.
 
     data = treecorr.Catalog(data_file, config)
     rand = treecorr.Catalog(rand_file, config)
@@ -103,7 +118,7 @@ For the NN correlations, the raw calculation is not sufficient to produce the re
     xi, varxi = dd.calculateXi(rr,dr)
 
 
-This calculates xi = (dd-2dr+rr)/rr for each bin.  This is the Landy-Szalay estimator, which is the most widely used estimator for count-count correlation functions.  However, if you want to use a simpler estimator xi = (dd-rr)/rr, then you can omit the dr parameter.  The simpler estimator is slightly biased though, so this is not recommended.
+This calculates xi = (DD-2DR+RR)/RR for each bin.  This is the Landy-Szalay estimator, which is the most widely used estimator for count-count correlation functions.  However, if you want to use a simpler estimator xi = (DD-RR)/RR, then you can omit the dr parameter.  The simpler estimator is slightly biased though, so this is not recommended.
 
 The NG and NK classes also have a `calculateXi` method to allow for the use of compensated estimators in those cases as well.  They already have a `xi` attribute though, which is the uncompensated estimator.  These correlations do not suffer as much from masking effects, so the compensation is not as required.  However, it does produce a slightly better estimate of the correlation function if you are able to use a random catalog.
 
@@ -113,6 +128,10 @@ Furthermore, the `process` functions can take lists of Catalogs if desired, in w
     dr.process(data, rand_list)
     rr.process(rand_list)
 
+The corresponding three-point NNN calculation is even more complicated, since there are 8 total
+combinations that need to be computed: zeta = (DDD-DDR-DRD-RDD+DRR+RDR+RRD-RRR)/RRR.
+Because of the triangle geometry, we don't have DRR = DRD = RDD, so all 8 need to be computed.
+See the docstring for `NNNCorrelation.calculateZeta` for more details.
 
 Manually accumulating the correlation function
 ----------------------------------------------
@@ -139,16 +158,7 @@ There is also a `process_auto` method for manually processing auto-correlations 
 Complete documentation
 ----------------------
 
-Complete documentation based on the doc strings can be found at
+Complete Sphinx-generated documentation can be found at
 
 http://rmjarvis.github.io/TreeCorr/html/index.html
 
-
-Example code
-------------
-
-Here is a page with some example code using the treecorr module that may be useful:
-
-http://nbviewer.ipython.org/github/vvinuv/ipynb/blob/master/TreeCorr.ipynb
-
-Note: this sample script was made with version 3.0.2.  I have since changed the name of G2Correlation to GGCorrelation.  Other than that, everything there is still current.

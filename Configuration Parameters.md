@@ -1,4 +1,4 @@
-Here are the valid configuration parameters for controlling what corr2 does:
+Here are the valid configuration parameters for controlling what corr2 and corr3 do:
 
 ### Parameters about the input file
 
@@ -30,12 +30,17 @@ Here are the valid configuration parameters for controlling what corr2 does:
     for galaxy-galaxy lensing, `file_name` should be the catalog of lenses, and 
     `file_name2` should be the catalog of source shear values.
 
+- `file_name3` = (str or list) The file(s) to use for the third field for a 
+    three-point cross-correlation.
+
 - `rand_file_name` = (str or list) If necessary, a list of random files with the 
     same masking as the `file_name` catalog.  
   `rand_file_name2` = (str or list) If necessary, a list of random files with the 
     same masking as the `file_name2` catalog.
+  `rand_file_name3` = (str or list) If necessary, a list of random files with the 
+    same masking as the `file_name3` catalog.
 
-    When doing NN correlations, you need to account for masks and variable
+    When doing NN and NNN correlations, you need to account for masks and variable
     depth by providing a file or list of files that correspond to a uniform-
     density field as observed with the same masking and other observational
     details.  For cross-correlations, you need to provide both of the above
@@ -46,8 +51,10 @@ Here are the valid configuration parameters for controlling what corr2 does:
  
 - `file_list` = (str) A text file with file names in lieu of `file_name`.  
   `file_list2` = (str) A text file with file names in lieu of `file_name2`.  
+  `file_list3` = (str) A text file with file names in lieu of `file_name3`.  
   `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.  
   `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.
+  `rand_file_list3` = (str) A text file with file names in lieu of `rand_file_name3`.
 
     If you have a list of file names, it may be cumbersome to list them all
     in the `file_name` (etc) parameter.  It may be easier to do something like
@@ -113,10 +120,17 @@ Here are the valid configuration parameters for controlling what corr2 does:
     When using spherical coordinates, ra,dec, you can optionally provide a 
     distance to the object.  In this case, the calculation will be done in 
     three dimensional distances rather than angular distances.  The distances
-    between objects will be the 3d Euclidean distance, so you should define
+    between objects will be the 3-D Euclidean distance, so you should define
     your r values appropriately, given whatever cosmology you are assuming.
 
     `r_col` is invalid in conjunction with `x_col`, `y_col`.
+
+- `z_col` = (int/str) Which column to use for z.
+
+    Rather than specifying 3-D coordinates as (ra, dec, r), you may instead
+    specify them as (x, y, z).
+
+    `z_col` is invalid in conjunction with `ra_col`, `dec_col`.
 
 - `g1_col` = (int/str) Which column to use for g1. 
   `g2_col` = (int/str) Which column to use for g2.
@@ -159,6 +173,7 @@ Here are the valid configuration parameters for controlling what corr2 does:
 
 - `x_hdu` = (int) Which HDU to use for the `x_col`.  
   `y_hdu` = (int) Which HDU to use for the `y_col`.  
+  `z_hdu` = (int) Which HDU to use for the `z_col`.  
   `ra_hdu` = (int) Which HDU to use for the `ra_col`.  
   `dec_hdu` = (int) Which HDU to use for the `dec_col`.  
   `r_hdu` = (int) Which HDU to use for the `r_col`.  
@@ -244,6 +259,16 @@ Here are the valid configuration parameters for controlling what corr2 does:
     Note, if you set `bin_slop=0`, then the code will effectively do a brute-force
     calculation, since it will branch all the way to each leaf of the tree.
 
+- `min_u` = (float) The minimum u=d3/d2 to include for three-point functions.
+  `max_u` = (float) The maximum u=d3/d2 to include for three-point functions.
+  `nubins` = (int) The number of output bins to use for u.
+  `ubin_size` = (float) The size of the output bins for u.
+
+- `min_v` = (float) The minimum v=+-(d1-d2)/d3 to include for three-point functions.
+  `max_v` = (float) The maximum v=+-(d1-d2)/d3 to include for three-point functions.
+  `nvbins` = (int) The number of output bins to use for v.
+  `vbin_size` = (float) The size of the output bins for v.
+
 - `pairwise` = (bool, default=False) Whether to do a pair-wise cross-correlation 
     of the corresponding lines in the two catalogs, rather than correlating
     all lines in one with all the lines in the other.
@@ -258,7 +283,16 @@ Here are the valid configuration parameters for controlling what corr2 does:
     use the corresponding centers where the galaxy was observed, rather than
     using all the field centers in the whole survey.
 
+    This is currently invalid for 3-point correlations.
 
+- `metric` = (str, default='Euclidean') Which metric to use for distance measurements.
+    Options are:
+    - 'Euclidean' = straight-line Euclidean distances between two points.  For spherical
+        coordinates (ra,dec without r), this is the chord distance between points on the 
+        unit sphere.
+    - 'Rperp' = the perpendicular component of the distance.  For two points with distance
+        from Earth r1, r2, if d is the normal Euclidean distance and Rparallel = |r1-r2|,
+        then we define Rperp^2 = d^2 - Rparallel^2.
 
 ### Parameters about the output file(s)
 
@@ -274,46 +308,45 @@ CAVEAT: The error estimates for all quantities only include the propagation
         So the error values should always be treated as an underestimate
         of the true error bars.
 
-- `nn_file_name` = (str) The output filename for point-point correlation function.
+- `nn_file_name` = (str) The output filename for count-count correlation function.
 
     This is the normal density two-point correlation function.
         
     The output columns are:
-    - `R_nominal` = The center of the bin
-    - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
-    - `xi` = The NN correlation function.
-    - `sig_xi` = The 1-sigma error bar for xi.
-    - `NN`, `RR` = The raw numbers of pairs for the data and randoms
-    - `NR`, `RN` (if `nn_statistic=compensated`) = The cross terms between data and 
-        random.  Note: For an auto-correlation, NR and RN are identical, but 
-        for cross-correlations, they may be different.
-
+    - `R_nom` = The center of the bin
+    - `meanR` = The mean separation of the points that went into the bin.  
+    - `meanlogR` = The mean log(R) of the points that went into the bin.
+    - `xi` = The correlation function.
+    - `sigma_xi` = The 1-sigma error bar for xi.
+    - `DD`, `RR` = The raw numbers of pairs for the data and randoms
+    - `DR` (if `nn_statistic=compensated`) = The cross terms between data and 
+        random. 
+    - `RD` (if `nn_statistic=compensated` cross-correlation) = The cross term
+        between random and data, which for a cross-correlation is not equivalent
+        to `DR`.
 
 - `nn_statistic` = (str, default='compensated') Which statistic to use for xi as
     the estimator of the NN correlation function.  
 
     Options are:
     - 'compensated' is the now-normal Landy-Szalay statistic:  
-      xi = (NN-2NR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
+      xi = (DD-2DR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
     - 'simple' is the older version: xi = (NN/RR - 1)
 
+- `ng_file_name` = (str) The output filename for count-shear correlation function.
 
-- `ng_file_name` = (str) The output filename for point-shear correlation function.
-
-    This is the point-shear correlation function, often called galaxy-galaxy
+    This is the count-shear correlation function, often called galaxy-galaxy
     lensing.
         
     The output columns are:
-    - `R_nominal` = The center of the bin
-    - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
-    - `<gamT>` = The mean tangential shear with respect to the point in question.
-    - `<gamX>` = The shear component 45 degrees from the tangential direction.
-    - `sig` = The 1-sigma error bar for `<gamT>` and `<gamX>`.
+    - `R_nom` = The center of the bin
+    - `meanR` = The mean separation of the points that went into the bin.  
+    - `meanlogR` = The mean log(R) of the points that went into the bin.
+    - `gamT` = The mean tangential shear with respect to the point in question.
+    - `gamX` = The shear component 45 degrees from the tangential direction.
+    - `sigma` = The 1-sigma error bar for `gamT` and `gamX`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
-
 
 - `ng_statistic` = (str, default='compensated' if `rand_files` is given, otherwise 
     'simple') Which statistic to use for the mean shear as the 
@@ -327,50 +360,48 @@ CAVEAT: The error estimates for all quantities only include the propagation
              effective number as the number of pairs in NG.  
       - npairs = number of pairs in NG.  
 
-      Then this statistic is `<gamT>` = (NG-RG)/npairs
-    - 'simple' is the normal version: `<gamT>` = NG/npairs
-
+      Then this statistic is `gamT` = (NG-RG)/npairs
+    - 'simple' is the normal version: `gamT` = NG/npairs
 
 - `gg_file_name` = (str) The output filename for shear-shear correlation function.
 
     This is the shear-shear correlation function, used for cosmic shear.
         
     The output columns are:
-    - `R_nominal` = The center of the bin
-    - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
-    - `xi+` = `<g1 g1 + g2 g2>` where g1 and g2 are measured with respect to the
+    - `R_nom` = The center of the bin
+    - `meanR` = The mean separation of the points that went into the bin.  
+    - `meanlogR` = The mean log(R) of the points that went into the bin.
+    - `xip` = `<g1 g1 + g2 g2>` where g1 and g2 are measured with respect to the
         line joining the two galaxies.
-    - `xi-` = `<g1 g1 - g2 g2>` where g1 and g2 are measured with respect to the
+    - `xim` = `<g1 g1 - g2 g2>` where g1 and g2 are measured with respect to the
         line joining the two galaxies.
-    - `xi+_im` = `<g2 g1 - g1 g2>`.  In the formulation of `xi+` using complex 
+    - `xip_im` = `<g2 g1 - g1 g2>`.  In the formulation of `xi+` using complex 
         numbers, this is the imaginary component. 
         It should normally be consistent with zero, especially for an
         auto-correlation, because if every pair were counted twice to 
         get each galaxy in both positions, then this would come out 
         exactly zero.
-    - `xi-_im` = `<g2 g1 + g1 g2>`.  In the formulation of `xi-` using complex 
+    - `xim_im` = `<g2 g1 + g1 g2>`.  In the formulation of `xi-` using complex 
         numbers, this is the imaginary component.
         It should be consistent with zero for parity invariant shear 
         fields.
-    - `sig_xi` = The 1-sigma error bar for `xi+` and `xi-`.
+    - `sigma_xi` = The 1-sigma error bar for `xi+` and `xi-`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
-- `nk_file_name` = (str) The output filename for point-kappa correlation function.
+- `nk_file_name` = (str) The output filename for count-kappa correlation function.
 
     This is nominally the kappa version of the ne calculation.  However, k is
     really any scalar quantity, so it can be used for temperature, size, etc.
 
     The output columns are:
-    - `R_nominal` = The center of the bin
-    - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
-    - `<kappa>` = The mean kappa this distance from the foreground points.
-    - `sig` = The 1-sigma error bar for `<kappa>`.
+    - `R_nom` = The center of the bin
+    - `meanR` = The mean separation of the points that went into the bin.  
+    - `meanlogR` = The mean log(R) of the points that went into the bin.
+    - `kappa` = The mean kappa this distance from the foreground points.
+    - `sigma` = The 1-sigma error bar for `<kappa>`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
-
 
 - `nk_statistic` = (str, default='compensated' if `rand_files` is given, otherwise 
     'simple') Which statistic to use for the mean shear as the 
@@ -387,21 +418,19 @@ CAVEAT: The error estimates for all quantities only include the propagation
       Then this statistic is `<kappa>` = (NK-RK)/npairs
     - 'simple' is the normal version: `<kappa>` = NK/npairs
 
-
 - `kk_file_name` = (str) The output filename for kappa-kappa correlation function.
 
     This is the kappa-kappa correlation function.  However, k is really any 
     scalar quantity, so it can be used for temperature, size, etc.
         
     The output columns are:
-    - `R_nominal` = The center of the bin
-    - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
+    - `R_nom` = The center of the bin
+    - `meanR` = The mean separation of the points that went into the bin.  
+    - `meanlogR` = The mean log(R) of the points that went into the bin.
     - `xi` = The correlation function `<k k>` 
-    - `sig_xi` = The 1-sigma error bar for xi.
+    - `sigma_xi` = The 1-sigma error bar for xi.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
-
 
 - `kg_file_name` = (str) The output filename for kappa-shear correlation function.
 
@@ -410,16 +439,92 @@ CAVEAT: The error estimates for all quantities only include the propagation
     kappa values.
         
     The output columns are:
-    - `R_nominal` = The center of the bin
-    - `<R>` = The mean separation of the points that went into the bin.  
-        Technically, since we bin in log(R), this is really `exp( <log(R)> )`.
-    - `<kgamT>` = The kappa-weighted mean tangential shear.
-    - `<kgamX>` = The kappa-weighted shear component 45 degrees from the 
+    - `R_nom` = The center of the bin
+    - `meanR` = The mean separation of the points that went into the bin.  
+    - `meanlogR` = The mean log(R) of the points that went into the bin.
+    - `kgamT` = The kappa-weighted mean tangential shear.
+    - `kgamX` = The kappa-weighted shear component 45 degrees from the 
         tangential direction.
-    - `sig` = The 1-sigma error bar for `<kgamT>` and `<kgamX>`.
+    - `sigma` = The 1-sigma error bar for `kgamT` and `kgamX`.
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
+- `nnn_file_name` = (str) The output filename for count-count-count correlation function.
+
+    This is three-point correlation function of number counts.
+        
+    The output columns are:
+    - `R_nom` = The center of the bin in R = d2 where d1 > d2 > d3
+    - `u_nom` = The center of the bin in u = d3/d2
+    - `v_nom` = The center of the bin in v = +-(d1-d2)/d3
+    - `meand1` = The mean value of d1 for the triangles in each bin
+    - `meanlogd1` = The mean value of log(d1) for the triangles in each bin
+    - `meand2` = The mean value of d2 for the triangles in each bin
+    - `meanlogd2` = The mean value of log(d2) for the triangles in each bin
+    - `meand3` = The mean value of d3 for the triangles in each bin
+    - `meanlogd3` = The mean value of log(d3) for the triangles in each bin
+    - `zeta` = The correlation function.
+    - `sigma_zeta` = The 1-sigma error bar for zeta.
+    - `DDD`, `RRR` = The raw numbers of triangles for the data and randoms
+    - `DDR`, `DRD`, `RDD`, `DRR`, `RDR`, `RRD` (if `nn_statistic=compensated`) = The cross terms
+        between data and random. 
+
+- `nnn_statistic` = (str, default='compensated') Which statistic to use for xi as
+    the estimator of the NNN correlation function.  
+
+    Options are:
+    - 'compensated' is the Szapudi & Szalay (1998) estimator:
+      zeta = (DDD-DDR-DRD-RDD+DRR+RDR+RRD-RRR)/RRR
+    - 'simple' is the older version: zeta = (DDD/RRR - 1), although this is not actually
+      an estimator of zeta.  Rather, it estimates zeta(d1,d2,d3) + xi(d1) + xi(d2) + xi(d3).
+
+- `ggg_file_name` = (str) The output filename for shear-shear-shear correlation function.
+
+    This is the shear three-point correlation function.  We use the "natural components"
+    as suggested by Schenider & Lombardi (2003): Gamma_0, Gamma_1, Gamma_2, Gamma_3.
+    All are complex-valued functions of (d1,d2,d3).  The offer several options for the projection
+    direction.  We choose to use the triangle centroid as the reference point.
+        
+    The output columns are:
+    - `R_nom` = The center of the bin in R = d2 where d1 > d2 > d3
+    - `u_nom` = The center of the bin in u = d3/d2
+    - `v_nom` = The center of the bin in v = +-(d1-d2)/d3
+    - `meand1` = The mean value of d1 for the triangles in each bin
+    - `meanlogd1` = The mean value of log(d1) for the triangles in each bin
+    - `meand2` = The mean value of d2 for the triangles in each bin
+    - `meanlogd2` = The mean value of log(d2) for the triangles in each bin
+    - `meand3` = The mean value of d3 for the triangles in each bin
+    - `meanlogd3` = The mean value of log(d3) for the triangles in each bin
+    - `gam0r` = The real part of Gamma_0.
+    - `gam0i` = The imag part of Gamma_0.
+    - `gam1r` = The real part of Gamma_1.
+    - `gam1i` = The imag part of Gamma_1.
+    - `gam2r` = The real part of Gamma_2.
+    - `gam2i` = The imag part of Gamma_2.
+    - `gam3r` = The real part of Gamma_3.
+    - `gam3i` = The imag part of Gamma_3.
+    - `sigma_gam` = The 1-sigma error bar for the Gamma values.
+    - `weight` = The total weight of the triangles in each bin.
+    - `ntri` = The total number of triangles in each bin.
+
+- `kkk_file_name` = (str) The output filename for kappa-kappa-kappa correlation function.
+
+    This is the three-point correlation function of a scalar field.
+        
+    The output columns are:
+    - `R_nom` = The center of the bin in R = d2 where d1 > d2 > d3
+    - `u_nom` = The center of the bin in u = d3/d2
+    - `v_nom` = The center of the bin in v = +-(d1-d2)/d3
+    - `meand1` = The mean value of d1 for the triangles in each bin
+    - `meanlogd1` = The mean value of log(d1) for the triangles in each bin
+    - `meand2` = The mean value of d2 for the triangles in each bin
+    - `meanlogd2` = The mean value of log(d2) for the triangles in each bin
+    - `meand3` = The mean value of d3 for the triangles in each bin
+    - `meanlogd3` = The mean value of log(d3) for the triangles in each bin
+    - `zeta` = The correlation function.
+    - `sigma_zeta` = The 1-sigma error bar for zeta.
+    - `weight` = The total weight of the triangles in each bin.
+    - `ntri` = The total number of triangles in each bin.
 
 - `precision` = (int) The number of digits after the decimal in the output.
 
@@ -442,16 +547,16 @@ functions.
         
     The output columns are:
 
-    - `R` = The radius of the aperture.  (Spaced the same way as  `R_nominal` is 
+    - `R` = The radius of the aperture.  (Spaced the same way as  `R_nom` is 
         in the` correlation function output files.
-    - `<Map^2>` = The E-mode aperture mass variance for each radius R.
-    - `<Mx^2>` = The B-mode aperture mass variance.
-    - `<MMx>(a)`, `<MMx>(b)` = Two semi-independent estimate for the E-B cross term.
+    - `Mapsq` = The E-mode aperture mass variance for each radius R.
+    - `Mxsq` = The B-mode aperture mass variance.
+    - `MMxa`, `MMxb` = Two semi-independent estimate for the E-B cross term.
         (Both should be consistent with zero for parity invariance shear fields.)
     - `sig_map` = The 1-sigma error bar for these values.
-    - `<Gam^2>` = The variance of the top-hat weighted mean shear in apertures of 
+    - `Gamsq` = The variance of the top-hat weighted mean shear in apertures of 
         the given radius R.
-    - `sig_gam` = The 1-sigma error bar for `<Gam^2>`.
+    - `sig_gam` = The 1-sigma error bar for `Gamsq`.
 
 - `m2_uform` = (str, default='Crittenden') The function form of the aperture
 
@@ -477,39 +582,39 @@ functions.
 - `nm_file_name` = (str) The output filename for `<N Map>` and related values.
 
     This file outputs the correlation of the aperture mass with the 
-    aperture-smoothed density field, derived from the point-shear correlation 
+    aperture-smoothed density field, derived from the count-shear correlation 
     function.
         
     The output columns are:
-    - `R` = The radius of the aperture.  (Spaced the same way as  `R_nominal` is 
+    - `R` = The radius of the aperture.  (Spaced the same way as  `R_nom` is 
         in the correlation function output files.
-    - `<NMap>` = The E-mode aperture mass correlated with the density smoothed
+    - `NMap` = The E-mode aperture mass correlated with the density smoothed
         with the same aperture profile as the aperture mass statistic uses.
-    - `<NMx>` = The corresponding B-mode statistic.
+    - `NMx` = The corresponding B-mode statistic.
     - `sig_nmap` = The 1-sigma error bar for these values.
 
 
-- `norm_file_name` = (str) The output filename for `<N Map>^2/<N^2><Map^2>`
+- `norm_file_name` = (str) The output filename for `<Nap Map>^2/<Nap^2><Map^2>`
     and related values.
 
-    This file outputs the `<N Map>` values normalized by `<N^2><Map^2>`.  This 
+    This file outputs the `<Nap Map>` values normalized by `<Nap^2><Map^2>`.  This 
     provides an estimate of the correlation coefficient, r.
         
     The output columns are:
-    - `R` = The radius of the aperture.  (Spaced the same way as  `R_nominal` is 
+    - `R` = The radius of the aperture.  (Spaced the same way as  `R_nom` is 
         in the correlation function output files.
-    - `<NMap>` = The E-mode aperture mass correlated with the density smoothed
+    - `NMap` = The E-mode aperture mass correlated with the density smoothed
         with the same aperture profile as the aperture mass statistic uses.
-    - `<NMx>` = The corresponding B-mode statistic.
-    - `sig_nm` = The 1-sigma error bar for these values.
-    - `<N^2>` = The variance of the aperture-weighted galaxy density.
-    - `sig_nm` = The 1-sigma error bar for `<N^2>`.
-    - `<Map^2>` = The aperture mass variance.
-    - `sig_mm` = The 1-sigma error bar for `<Map^2>`.
-    - `nmnorm` = `<NMap>^2 / (<N^2> <Map^2>)`
-    - `sig_nmnorm` = The 1-sigma error bar for this value.
-    - `nnnorm` = `<NN> / <Map^2>` 
-    - `sig_nnnorm` = The 1-sigma error bar for this value.
+    - `NMx` = The corresponding B-mode statistic.
+    - `sig_nmap` = The 1-sigma error bar for these values.
+    - `Napsq` = The variance of the aperture-weighted galaxy density.
+    - `sig_napsq` = The 1-sigma error bar for `<Nap^2>`.
+    - `Mapsq` = The aperture mass variance.
+    - `sig_mapsq` = The 1-sigma error bar for `<Map^2>`.
+    - `NMap_norm` = `<Nap Map>^2 / (<Nap^2> <Map^2>)`
+    - `sig_norm` = The 1-sigma error bar for this value.
+    - `Nsq_Mapsq` = `<Nap^2> / <Map^2>` 
+    - `sig_nn_mm` = The 1-sigma error bar for this value.
 
 
 ### Miscellaneous parameters
@@ -529,12 +634,8 @@ functions.
     write them to a file instead.  With the `corr2` executable, this can also be
     specified with the `-l` command line argument.
 
-
-- `num_threads` = (int, default=0) How many (OpenMP) threads should be used.
-
-    The default is to try to determine the number of cpu cores your system has
-    and use that many threads.
-
+- `output_dots` = (bool, default=(verbose>=2)) Whether to output progress dots during the 
+    calculation of the correlation function.
 
 - `split_method` = (str, default='mean') Which method to use for splitting cells.
 
@@ -545,3 +646,11 @@ functions.
     (xmin+xmax)/2.  To select among these, `split_method` may be given as
     "mean", "median", or "middle" respectively.
 
+- `max_top` = (int, default=10) The maximum number of top layers to use when setting up the 
+    field.  The top-level cells are the cells where each calculation job starts.  There will
+    typically be of order 2^max_top top-level cells.
+
+- `num_threads` = (int, default=0) How many (OpenMP) threads should be used.
+
+    The default is to try to determine the number of cpu cores your system has
+    and use that many threads.
