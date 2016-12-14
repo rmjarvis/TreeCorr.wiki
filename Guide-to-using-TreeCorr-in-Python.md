@@ -1,3 +1,9 @@
+Tutorial
+--------
+
+The below guide has largely been superseded by a [Jupyter notebook tutorial](https://github.com/rmjarvis/TreeCorr/blob/master/tests/Tutorial.ipynb).  That probably provides a better starting point for most users.  The below guide was mostly written for people migrating from using the executable `corr2` to more advanced usage within Python.
+
+
 Mimicking the corr2 executable
 ------------------------------
 
