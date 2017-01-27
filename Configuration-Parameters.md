@@ -2,7 +2,7 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
 
 ### Parameters about the input file
 
-- `file_name` = (str or list) The file(s) with the data to be correlated.
+- `file_name` : (str or list) The file(s) with the data to be correlated.
 
     For an auto-correlation, like cosmic shear, this will be the only file
     name you need to specify.  This parameter is always required, and 
@@ -14,15 +14,14 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     they were a single large catalog, you may specify a list of file names
     here:
 
-        file_name = file1.dat file2.dat file3.dat
+        file_name : [ file1.dat, file2.dat, file3.dat ]
 
     If you are specifying this on the command line, you'll need to put 
     quotes around the names, or it won't be parsed correctly:
 
-        file_name="file1.dat file2.dat file3.dat"
+        file_name="[file1.dat,file2.dat,file3.dat]"
 
-
-- `file_name2` = (str or list) The file(s) to use for the second field for a 
+- `file_name2` : (str or list) The file(s) to use for the second field for a 
     cross-correlation.
 
     If you want to cross-correlate one file (or set of files) with another, then
@@ -30,14 +29,14 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     for galaxy-galaxy lensing, `file_name` should be the catalog of lenses, and 
     `file_name2` should be the catalog of source shear values.
 
-- `file_name3` = (str or list) The file(s) to use for the third field for a 
+- `file_name3` : (str or list) The file(s) to use for the third field for a 
     three-point cross-correlation.
 
-- `rand_file_name` = (str or list) If necessary, a list of random files with the 
+- `rand_file_name` : (str or list) If necessary, a list of random files with the 
     same masking as the `file_name` catalog.  
-  `rand_file_name2` = (str or list) If necessary, a list of random files with the 
+  `rand_file_name2` : (str or list) If necessary, a list of random files with the 
     same masking as the `file_name2` catalog.
-  `rand_file_name3` = (str or list) If necessary, a list of random files with the 
+  `rand_file_name3` : (str or list) If necessary, a list of random files with the 
     same masking as the `file_name3` catalog.
 
     When doing NN and NNN correlations, you need to account for masks and variable
@@ -49,12 +48,12 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     `rand_file_name` may also be used for NG and NK correlations, but it is not
     required in those cases.
  
-- `file_list` = (str) A text file with file names in lieu of `file_name`.  
-  `file_list2` = (str) A text file with file names in lieu of `file_name2`.  
-  `file_list3` = (str) A text file with file names in lieu of `file_name3`.  
-  `rand_file_list` = (str) A text file with file names in lieu of `rand_file_name`.  
-  `rand_file_list2` = (str) A text file with file names in lieu of `rand_file_name2`.
-  `rand_file_list3` = (str) A text file with file names in lieu of `rand_file_name3`.
+- `file_list` : (str) A text file with file names in lieu of `file_name`.  
+  `file_list2` : (str) A text file with file names in lieu of `file_name2`.  
+  `file_list3` : (str) A text file with file names in lieu of `file_name3`.  
+  `rand_file_list` : (str) A text file with file names in lieu of `rand_file_name`.  
+  `rand_file_list2` : (str) A text file with file names in lieu of `rand_file_name2`.
+  `rand_file_list3` : (str) A text file with file names in lieu of `rand_file_name3`.
 
     If you have a list of file names, it may be cumbersome to list them all
     in the `file_name` (etc) parameter.  It may be easier to do something like
@@ -62,10 +61,10 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     file names to use.  Of course, it is an error to specify both `file_list`
     and `file_name` (or any of the other corresponding pairs).
 
-- `file_type` = (ASCII or FITS) The file type of the input files.  
-  `delimiter` = (str, default = '\0') The delimeter between input values in an 
+- `file_type` : (ASCII or FITS) The file type of the input files.  
+  `delimiter` : (str, default = '\0') The delimeter between input values in an 
     ASCII catalog.  
-  `comment_marker` = (str, default = '#') The first (non-whitespace) character 
+  `comment_marker` : (str, default = '#') The first (non-whitespace) character 
     of comment lines in an input ASCII catalog.
 
     The default file type is normally ASCII.  However, if the file name 
@@ -77,24 +76,24 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     comment lines usually begin with '#', but you may specify something 
     different if necessary.
 
-- `hdu` = (int, default=1) The HDU to use for a binary fits table.
+- `hdu` : (int, default=1) The HDU to use for a binary fits table.
 
     Normally if you are using a fits file, the binary fits table is
     taken from the first extension, HDU 1.  If you want to read from a
     different HDU, you can specify which one to use here.
 
-- `first_row` = (int, default=1).  
-  `last_row` = (int, default=-1).
+- `first_row` : (int, default=1).  
+  `last_row` : (int, default=-1).
 
     You can optionally not use all the rows in the input file.
     You may specify `first_row`, `last_row`, or both to limit the rows being used.
     The rows are numbered starting with 1.  If `last_row` is not positive, it 
     means to use all the rows (starting with `first_row`).
 
-- `x_col` = (int/str) Which column to use for x.  
-  `y_col` = (int/str) Which column to use for y.  
-  `ra_col` = (int/str) Which column to use for ra.  
-  `dec_col` = (int/str) Which column to use for dec.
+- `x_col` : (int/str) Which column to use for x.  
+  `y_col` : (int/str) Which column to use for y.  
+  `ra_col` : (int/str) Which column to use for ra.  
+  `dec_col` : (int/str) Which column to use for dec.
  
     For the positions of the objects, you can specify either x,y values, which 
     imply a flat-sky approximation has already been performed (or ignored),
@@ -104,10 +103,10 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     the first column (not 0!).  
     For FITS files, the columns are specified by name, not number.
 
-- `x_units` = (str, default=None) The units of x values.  
-  `y_units` = (str, default=None) The units of y values.  
-  `ra_units` = (str) The units of ra values.  
-  `dec_units` = (str) The units of dec values.
+- `x_units` : (str, default=None) The units of x values.  
+  `y_units` : (str, default=None) The units of y values.  
+  `ra_units` : (str) The units of ra values.  
+  `dec_units` : (str) The units of dec values.
 
     All distances on the sky include a "units" parameter to specify what in 
     units the values are specified.  Options for units are radians, hours, 
@@ -115,7 +114,7 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     But for x,y, you can ignore all the unit issues, in which case the 
     output distances will be in the same units as the input positions.
 
-- `r_col` = (int/str) Which column to use for r.
+- `r_col` : (int/str) Which column to use for r.
 
     When using spherical coordinates, ra,dec, you can optionally provide a 
     distance to the object.  In this case, the calculation will be done in 
@@ -125,15 +124,15 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
 
     `r_col` is invalid in conjunction with `x_col`, `y_col`.
 
-- `z_col` = (int/str) Which column to use for z.
+- `z_col` : (int/str) Which column to use for z.
 
     Rather than specifying 3-D coordinates as (ra, dec, r), you may instead
     specify them as (x, y, z).
 
     `z_col` is invalid in conjunction with `ra_col`, `dec_col`.
 
-- `g1_col` = (int/str) Which column to use for g1. 
-  `g2_col` = (int/str) Which column to use for g2.
+- `g1_col` : (int/str) Which column to use for g1. 
+  `g2_col` : (int/str) Which column to use for g2.
 
     If you are doing one of the shear correlation functions (i.e. NG, KG, GG),
     then you need to specify the shear estimates of the corresponding galaxies.
@@ -141,20 +140,20 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     unbiases estimators of g1,g2, so they are allowed to exceed |g| = 1.
     (This is required for some methods to produce unbiased estimates.
 
-- `k_col` = (int/str) Which column to use for kappa.
+- `k_col` : (int/str) Which column to use for kappa.
 
     If you are doing one of the kappa correlation functions (i.e. NK, KG, KK),
     then you need to specify the column to use for kappa.  While kappa is 
     nominally the lensing convergence, it could really be any scalar quantity,
     like temperature, size, etc.
     
-- `w_col` = (int/str) Which column to use for the weight (if any).
+- `w_col` : (int/str) Which column to use for the weight (if any).
 
     The weight column is optional. If omitted, all weights are taken to be 1.
 
-- `flag_col` = (int/str) Which column to use for the weight (if any).  
-  `ignore_flag` = (int) What flag(s) should be ignored.  
-  `ok_flag` = (int) What flag(s) are ok to use.
+- `flag_col` : (int/str) Which column to use for the weight (if any).  
+  `ignore_flag` : (int) What flag(s) should be ignored.  
+  `ok_flag` : (int) What flag(s) are ok to use.
 
     The code can be set to ignore objects with a particular flag value if desired.
     Some codes output a flag along with the shear value.  Typically any flag != 0
@@ -164,24 +163,24 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     If `ok_flag` is set, then objects with `(flag & ~ok_flag != 0)` will be ignored.
     The default is equivalent to `ok_flag = 0`, which ignores any flag != 0.
 
-- `flip_g1` = (bool, default=False) Whether to flip the sign of g1.  
-  `flip_g2` = (bool, default=False) Whether to flip the sign of g2.
+- `flip_g1` : (bool, default=False) Whether to flip the sign of g1.  
+  `flip_g2` : (bool, default=False) Whether to flip the sign of g2.
 
     Sometimes there are issues with the sign conventions of gamma.  If you 
     need to flip the sign of g1 or g2, you may do that with `flip_g1` or `flip_g2` 
     (or both).
 
-- `x_hdu` = (int) Which HDU to use for the `x_col`.  
-  `y_hdu` = (int) Which HDU to use for the `y_col`.  
-  `z_hdu` = (int) Which HDU to use for the `z_col`.  
-  `ra_hdu` = (int) Which HDU to use for the `ra_col`.  
-  `dec_hdu` = (int) Which HDU to use for the `dec_col`.  
-  `r_hdu` = (int) Which HDU to use for the `r_col`.  
-  `g1_hdu` = (int) Which HDU to use for the `g1_col`.  
-  `g2_hdu` = (int) Which HDU to use for the `g2_col`.  
-  `k_hdu` = (int) Which HDU to use for the `k_col`.  
-  `w_hdu` = (int) Which HDU to use for the `w_col`.  
-  `flag_hdu` = (int) Which HDU to use for the `flag_col`.
+- `x_hdu` : (int) Which HDU to use for the `x_col`.  
+  `y_hdu` : (int) Which HDU to use for the `y_col`.  
+  `z_hdu` : (int) Which HDU to use for the `z_col`.  
+  `ra_hdu` : (int) Which HDU to use for the `ra_col`.  
+  `dec_hdu` : (int) Which HDU to use for the `dec_col`.  
+  `r_hdu` : (int) Which HDU to use for the `r_col`.  
+  `g1_hdu` : (int) Which HDU to use for the `g1_col`.  
+  `g2_hdu` : (int) Which HDU to use for the `g2_col`.  
+  `k_hdu` : (int) Which HDU to use for the `k_col`.  
+  `w_hdu` : (int) Which HDU to use for the `w_col`.  
+  `flag_hdu` : (int) Which HDU to use for the `flag_col`.
 
     If you want to use an HDU other than the first one, normally you would 
     specify which fits extension to use with the `hdu` parameter.  However, if 
@@ -215,10 +214,10 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
 ### Parameters about the binned correlation function to be calculated
  
 
-- `min_sep` = (float) The minimum separation to include in the output.  
-  `max_sep` = (float) The maximum separation to include in the output.  
-  `nbins` = (int) The number of output bins to use.  
-  `bin_size` = (float) The size of the output bins in log(sep).
+- `min_sep` : (float) The minimum separation to include in the output.  
+  `max_sep` : (float) The maximum separation to include in the output.  
+  `nbins` : (int) The number of output bins to use.  
+  `bin_size` : (float) The size of the output bins in log(sep).
 
     The bins for the histogram may be defined by setting any 3 of the above 4 
     parameters.  The fourth one is automatically calculated from the values
@@ -235,7 +234,7 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     than that and there will be a significant "algorithmic noise" due to this
     approximation.
 
-- `sep_units` = (str, default=None) The units to use for `min_sep` and `max_sep`.
+- `sep_units` : (str, default=None) The units to use for `min_sep` and `max_sep`.
 
     `sep_units` is also the units of R in the output file.  For ra, dec values, 
     you should always specify `sep_units` explicitly to indicate what angular
@@ -243,7 +242,7 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     or if you specify 3-d correlations with r, then the output separations are
     in the same units as the input positions.
 
-- `bin_slop` = (float, default=1) The fraction of a bin width by which it is 
+- `bin_slop` : (float, default=1) The fraction of a bin width by which it is 
     ok to let the pairs miss the correct bin.
 
     The code normally determines when to stop traversing the tree when all of the 
@@ -259,17 +258,17 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
     Note, if you set `bin_slop=0`, then the code will effectively do a brute-force
     calculation, since it will branch all the way to each leaf of the tree.
 
-- `min_u` = (float) The minimum u=d3/d2 to include for three-point functions.
-  `max_u` = (float) The maximum u=d3/d2 to include for three-point functions.
-  `nubins` = (int) The number of output bins to use for u.
-  `ubin_size` = (float) The size of the output bins for u.
+- `min_u` : (float) The minimum u=d3/d2 to include for three-point functions.
+  `max_u` : (float) The maximum u=d3/d2 to include for three-point functions.
+  `nubins` : (int) The number of output bins to use for u.
+  `ubin_size` : (float) The size of the output bins for u.
 
-- `min_v` = (float) The minimum v=+-(d1-d2)/d3 to include for three-point functions.
-  `max_v` = (float) The maximum v=+-(d1-d2)/d3 to include for three-point functions.
-  `nvbins` = (int) The number of output bins to use for v.
-  `vbin_size` = (float) The size of the output bins for v.
+- `min_v` : (float) The minimum v=+-(d1-d2)/d3 to include for three-point functions.
+  `max_v` : (float) The maximum v=+-(d1-d2)/d3 to include for three-point functions.
+  `nvbins` : (int) The number of output bins to use for v.
+  `vbin_size` : (float) The size of the output bins for v.
 
-- `pairwise` = (bool, default=False) Whether to do a pair-wise cross-correlation 
+- `pairwise` : (bool, default=False) Whether to do a pair-wise cross-correlation 
     of the corresponding lines in the two catalogs, rather than correlating
     all lines in one with all the lines in the other.
            
@@ -285,7 +284,7 @@ Here are the valid configuration parameters for controlling what corr2 and corr3
 
     This is currently invalid for 3-point correlations.
 
-- `metric` = (str, default='Euclidean') Which metric to use for distance measurements.
+- `metric` : (str, default='Euclidean') Which metric to use for distance measurements.
     Options are:
     - 'Euclidean' = straight-line Euclidean distances between two points.  For spherical
         coordinates (ra,dec without r), this is the chord distance between points on the 
@@ -308,7 +307,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
         So the error values should always be treated as an underestimate
         of the true error bars.
 
-- `nn_file_name` = (str) The output filename for count-count correlation function.
+- `nn_file_name` : (str) The output filename for count-count correlation function.
 
     This is the normal density two-point correlation function.
         
@@ -325,7 +324,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
         between random and data, which for a cross-correlation is not equivalent
         to `DR`.
 
-- `nn_statistic` = (str, default='compensated') Which statistic to use for xi as
+- `nn_statistic` : (str, default='compensated') Which statistic to use for xi as
     the estimator of the NN correlation function.  
 
     Options are:
@@ -333,7 +332,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       xi = (DD-2DR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
     - 'simple' is the older version: xi = (NN/RR - 1)
 
-- `ng_file_name` = (str) The output filename for count-shear correlation function.
+- `ng_file_name` : (str) The output filename for count-shear correlation function.
 
     This is the count-shear correlation function, often called galaxy-galaxy
     lensing.
@@ -348,7 +347,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
-- `ng_statistic` = (str, default='compensated' if `rand_files` is given, otherwise 
+- `ng_statistic` : (str, default='compensated' if `rand_files` is given, otherwise 
     'simple') Which statistic to use for the mean shear as the 
     estimator of the NG correlation function. 
 
@@ -363,7 +362,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       Then this statistic is `gamT` = (NG-RG)/npairs
     - 'simple' is the normal version: `gamT` = NG/npairs
 
-- `gg_file_name` = (str) The output filename for shear-shear correlation function.
+- `gg_file_name` : (str) The output filename for shear-shear correlation function.
 
     This is the shear-shear correlation function, used for cosmic shear.
         
@@ -389,7 +388,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
-- `nk_file_name` = (str) The output filename for count-kappa correlation function.
+- `nk_file_name` : (str) The output filename for count-kappa correlation function.
 
     This is nominally the kappa version of the ne calculation.  However, k is
     really any scalar quantity, so it can be used for temperature, size, etc.
@@ -403,7 +402,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
-- `nk_statistic` = (str, default='compensated' if `rand_files` is given, otherwise 
+- `nk_statistic` : (str, default='compensated' if `rand_files` is given, otherwise 
     'simple') Which statistic to use for the mean shear as the 
     estimator of the NK correlation function. 
 
@@ -418,7 +417,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
       Then this statistic is `<kappa>` = (NK-RK)/npairs
     - 'simple' is the normal version: `<kappa>` = NK/npairs
 
-- `kk_file_name` = (str) The output filename for kappa-kappa correlation function.
+- `kk_file_name` : (str) The output filename for kappa-kappa correlation function.
 
     This is the kappa-kappa correlation function.  However, k is really any 
     scalar quantity, so it can be used for temperature, size, etc.
@@ -432,7 +431,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
-- `kg_file_name` = (str) The output filename for kappa-shear correlation function.
+- `kg_file_name` : (str) The output filename for kappa-shear correlation function.
 
     This is the kappa-shear correlation function.  Essentially, this is just
     galaxy-galaxy lensing, weighting the tangential shears by the foreground
@@ -449,7 +448,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the pairs in each bin.
     - `npairs` = The total number of pairs in each bin.
 
-- `nnn_file_name` = (str) The output filename for count-count-count correlation function.
+- `nnn_file_name` : (str) The output filename for count-count-count correlation function.
 
     This is three-point correlation function of number counts.
         
@@ -469,7 +468,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `DDR`, `DRD`, `RDD`, `DRR`, `RDR`, `RRD` (if `nn_statistic=compensated`) = The cross terms
         between data and random. 
 
-- `nnn_statistic` = (str, default='compensated') Which statistic to use for xi as
+- `nnn_statistic` : (str, default='compensated') Which statistic to use for xi as
     the estimator of the NNN correlation function.  
 
     Options are:
@@ -478,7 +477,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - 'simple' is the older version: zeta = (DDD/RRR - 1), although this is not actually
       an estimator of zeta.  Rather, it estimates zeta(d1,d2,d3) + xi(d1) + xi(d2) + xi(d3).
 
-- `ggg_file_name` = (str) The output filename for shear-shear-shear correlation function.
+- `ggg_file_name` : (str) The output filename for shear-shear-shear correlation function.
 
     This is the shear three-point correlation function.  We use the "natural components"
     as suggested by Schenider & Lombardi (2003): Gamma_0, Gamma_1, Gamma_2, Gamma_3.
@@ -507,7 +506,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the triangles in each bin.
     - `ntri` = The total number of triangles in each bin.
 
-- `kkk_file_name` = (str) The output filename for kappa-kappa-kappa correlation function.
+- `kkk_file_name` : (str) The output filename for kappa-kappa-kappa correlation function.
 
     This is the three-point correlation function of a scalar field.
         
@@ -526,7 +525,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
     - `weight` = The total weight of the triangles in each bin.
     - `ntri` = The total number of triangles in each bin.
 
-- `precision` = (int) The number of digits after the decimal in the output.
+- `precision` : (int) The number of digits after the decimal in the output.
 
     All output quantities are printed using scientific notation, so this sets 
     the number of digits output for all values.  The default precision is 4. 
@@ -539,8 +538,7 @@ CAVEAT: The error estimates for all quantities only include the propagation
 The rest of these output files are calculated based on one or more correlation 
 functions.
 
-
-- `m2_file_name` = (str) The output filename for the aperture mass statistics.
+- `m2_file_name` : (str) The output filename for the aperture mass statistics.
 
     This file outputs the aperture mass variance and related quantities, 
     derived from the shear-shear correlation function.
@@ -558,7 +556,7 @@ functions.
         the given radius R.
     - `sig_gam` = The 1-sigma error bar for `Gamsq`.
 
-- `m2_uform` = (str, default='Crittenden') The function form of the aperture
+- `m2_uform` : (str, default='Crittenden') The function form of the aperture
 
     The form of the aperture mass statistic popularized by Schneider is
 
@@ -578,8 +576,7 @@ functions.
     at least for 2-point applications.  (You will get an error if you
     try to use 'Schneider' with the m3 output.)
 
-
-- `nm_file_name` = (str) The output filename for `<N Map>` and related values.
+- `nm_file_name` : (str) The output filename for `<N Map>` and related values.
 
     This file outputs the correlation of the aperture mass with the 
     aperture-smoothed density field, derived from the count-shear correlation 
@@ -593,8 +590,7 @@ functions.
     - `NMx` = The corresponding B-mode statistic.
     - `sig_nmap` = The 1-sigma error bar for these values.
 
-
-- `norm_file_name` = (str) The output filename for `<Nap Map>^2/<Nap^2><Map^2>`
+- `norm_file_name` : (str) The output filename for `<Nap Map>^2/<Nap^2><Map^2>`
     and related values.
 
     This file outputs the `<Nap Map>` values normalized by `<Nap^2><Map^2>`.  This 
@@ -619,7 +615,7 @@ functions.
 
 ### Miscellaneous parameters
 
-- `verbose` = (int, default=1) How verbose the code should be during processing.
+- `verbose` : (int, default=1) How verbose the code should be during processing.
 
     - 0 = no output unless there is an error
     - 1 = output warnings
@@ -628,16 +624,16 @@ functions.
 
     This is overridden by the `-v` command line argument for the `corr2` executable.
 
-- `log_file` = (str, default=None) Where to write the logging information.
+- `log_file` : (str, default=None) Where to write the logging information.
 
     The default is to write lines to the screen, but this option allows you to
     write them to a file instead.  With the `corr2` executable, this can also be
     specified with the `-l` command line argument.
 
-- `output_dots` = (bool, default=(verbose>=2)) Whether to output progress dots during the 
+- `output_dots` : (bool, default=(verbose>=2)) Whether to output progress dots during the 
     calculation of the correlation function.
 
-- `split_method` = (str, default='mean') Which method to use for splitting cells.
+- `split_method` : (str, default='mean') Which method to use for splitting cells.
 
     When building the tree, there are three choices for how to split a set
     of points into two chld cells.  The direction is always taken to be the 
@@ -646,11 +642,11 @@ functions.
     (xmin+xmax)/2.  To select among these, `split_method` may be given as
     "mean", "median", or "middle" respectively.
 
-- `max_top` = (int, default=10) The maximum number of top layers to use when setting up the 
+- `max_top` : (int, default=10) The maximum number of top layers to use when setting up the 
     field.  The top-level cells are the cells where each calculation job starts.  There will
     typically be of order 2^max_top top-level cells.
 
-- `num_threads` = (int, default=0) How many (OpenMP) threads should be used.
+- `num_threads` : (int, default=0) How many (OpenMP) threads should be used.
 
     The default is to try to determine the number of cpu cores your system has
     and use that many threads.
