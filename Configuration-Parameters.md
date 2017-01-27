@@ -327,10 +327,10 @@ CAVEAT: The error estimates for all quantities only include the propagation
 - `nn_statistic` : (str, default='compensated') Which statistic to use for xi as
     the estimator of the NN correlation function.  
 
-    Options are:
+    Options are (D = data catalog, R = random catalog):
     - 'compensated' is the now-normal Landy-Szalay statistic:  
-      xi = (DD-2DR+RR)/RR, or for cross-correlations, xi = (NN-NR-RN+RR)/RR
-    - 'simple' is the older version: xi = (NN/RR - 1)
+      xi = (DD-2DR+RR)/RR, or for cross-correlations, xi = (DD-DR-RD+RR)/RR
+    - 'simple' is the older version: xi = (DD/RR - 1)
 
 - `ng_file_name` : (str) The output filename for count-shear correlation function.
 
