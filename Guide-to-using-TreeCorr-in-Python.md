@@ -7,7 +7,7 @@ The below guide has largely been superseded by a [Jupyter notebook tutorial](htt
 Mimicking the corr2 executable
 ------------------------------
 
-As described in the README.md file, the same functionality that you have from the `corr2` executable is available in python via the `treecorr.corr2` function:
+The same functionality that you have from the `corr2` executable is available in python via the `treecorr.corr2` function:
 
     import treecorr
     config = treecorr.read_config(config_file)
